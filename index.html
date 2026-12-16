@@ -19,6 +19,7 @@
         <span data-text="handle">giordi.mp4</span>
       </a>
       <nav>
+        <a href="#results" data-needs="results">Results</a>
         <a href="#work" data-needs="work">Work</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
@@ -58,6 +59,42 @@
         </div>
       </section>
 
+      <section id="results" class="section" data-needs="results">
+        <div class="section-head">
+          <h2>Results</h2>
+          <p id="since-line"></p>
+        </div>
+        <div class="stats" id="stats"></div>
+        <figure class="chart-card" data-needs="chart">
+          <div class="chart-head">
+            <figcaption>
+              <strong>Views per month</strong>
+              <span id="chart-sub"></span>
+            </figcaption>
+            <button class="table-toggle" id="table-toggle" type="button" aria-expanded="false">Show as table</button>
+          </div>
+          <div class="chart" id="chart"></div>
+          <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+          <table class="chart-table" id="chart-table" hidden></table>
+        </figure>
+      </section>
+
+      <section id="campaigns" class="section" data-needs="campaigns">
+        <div class="section-head">
+          <h2>Campaigns</h2>
+          <p>Paid campaigns and creator programs I have worked on.</p>
+        </div>
+        <div class="campaigns" id="campaign-list"></div>
+      </section>
+
+      <section id="accounts" class="section" data-needs="accounts">
+        <div class="section-head">
+          <h2>Accounts I've grown</h2>
+          <p>I can start an account from zero and scale it.</p>
+        </div>
+        <div class="accounts" id="account-list"></div>
+      </section>
+
       <section id="work" class="section" data-needs="work">
         <div class="section-head">
           <h2>Work</h2>
@@ -66,9 +103,6 @@
         <div class="grid" id="work-grid"></div>
       </section>
 
-      <section class="section results" data-needs="results">
-        <div class="stats" id="stats"></div>
-      </section>
 
       <section id="services" class="section" data-needs="services">
         <div class="section-head">

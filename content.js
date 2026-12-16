@@ -39,8 +39,29 @@ window.SITE = {
     // { title: 'Editing a reel in 60 seconds', brand: 'CapCut', type: 'UGC ad', url: 'https://www.tiktok.com/@giordi.mp4/video/1234567890', spec: false },
   ],
 
-  // results with real numbers, e.g. { value: '120K', label: 'views on one CapCut video' }
-  results: [],
+  // ---- RESULTS: only real numbers. Empty fields hide themselves. ----
+  // when you started posting (shown as "since April 2026")
+  since: '2026-04',
+  // total views across all your accounts, e.g. 2400000. Leave null to add up monthlyViews below.
+  lifetimeViews: null,
+  // total followers across your accounts, e.g. 18500 (null hides it)
+  followers: null,
+
+  // views per month, all accounts together → the "Views since April" chart
+  monthlyViews: [
+    // { month: '2026-04', views: 1200 },
+    // { month: '2026-05', views: 8400 },
+  ],
+
+  // every campaign you've done (the count on the site is automatic)
+  campaigns: [
+    // { name: 'CapCut UGC', platform: 'TikTok', type: 'Paid UGC campaign', period: 'Oct – Dec 2026', views: 310000, result: '12 videos approved', status: 'Running' },
+  ],
+
+  // accounts you built up: proof that you can grow and scale accounts
+  accounts: [
+    // { handle: '@giordi.mp4', platform: 'TikTok', niche: 'AI tools', since: '2026-04', startFollowers: 0, followers: 12400, views: 900000 },
+  ],
 
   services: [
     { title: 'UGC video ads', text: 'Talking-head, voiceover or hands-on demo. Hook in the first 2 seconds, built for TikTok, Reels and Shorts.' },

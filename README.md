@@ -15,9 +15,12 @@ Everything you see comes from **`content.js`**. Open it, change the text, save, 
   Add `spec: true` to a video you made as a sample, not for a paying brand.
 - **Your photo:** put it in `images/` and set `photo: 'images/giordi.jpg'`.
 - **Media kit:** drop `media-kit.pdf` in this folder and set `mediaKit: 'media-kit.pdf'`.
-- **Results and testimonials** appear as soon as you add some. Empty lists hide their section.
+- **Results:** fill in `lifetimeViews`, `followers`, `monthlyViews` (one line per month → the "Views per month" chart), `campaigns` and `accounts`. The campaign count and "accounts grown" count themselves. Leave `lifetimeViews: null` to add up your monthly views instead.
+- **Testimonials** appear as soon as you add some. Empty lists hide their section.
 
-The three dashed "Example" video slots only show on your own computer, never on the live site.
+On your own computer, empty results show **example numbers** with a clear "Example" note, so you can see the layout. They never show on the live site.
+
+The three dashed "Example" video slots also only show on your own computer.
 
 ## Preview on your Mac
 ```bash
