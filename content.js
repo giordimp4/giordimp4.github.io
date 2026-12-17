@@ -32,7 +32,7 @@ window.SITE = {
   ],
 
   // campaigns / brands you have created for (only real ones!)
-  brands: ['CapCut', 'OpenArt', 'Higgsfield'],
+  brands: ['CapCut', 'OpenArt'],
 
   // 6 to 12 of your best pieces. spec: true = made as a sample, not paid
   work: [
