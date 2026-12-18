@@ -343,6 +343,21 @@
     return b
   }
 
+  // YouTube's own "copy link" button (bottom left) can't be switched off and is blocked in some
+  // browsers, so an invisible button of ours sits exactly on top of it and does the copying
+  function linkCatcher(w, box) {
+    const b = el('button', 'yt-link-catch')
+    b.type = 'button'
+    b.title = t('copyLink')
+    b.setAttribute('aria-label', t('copyLink'))
+    b.addEventListener('click', async (e) => {
+      e.stopPropagation()
+      const ok = await copyText(w.url)
+      flash(box, ok ? t('copied') : w.url)
+    })
+    return b
+  }
+
   // the YouTube player tells us where it is (needs enablejsapi=1)
   const ytTime = new WeakMap()
   addEventListener('message', (e) => {
@@ -359,6 +374,7 @@
     u.searchParams.set('enablejsapi', '1')
     u.searchParams.set('origin', location.origin)
     u.searchParams.set('rel', '0')
+    u.searchParams.set('fs', '0') // YouTube's own full-screen button is blocked in some browsers; ours replaces it
     if (start > 1) u.searchParams.set('start', String(Math.floor(start)))
     Object.assign(f, { src: u.href, allow: ytAllow, allowFullscreen: true, title: w.title })
     f.addEventListener('load', () => {
@@ -383,7 +399,7 @@
       setTimeout(() => { if (!document.fullscreenElement) dlg.classList.add('max') }, 300)
     })
     tools.append(copyButton(w, box), full)
-    box.append(f, tools)
+    box.append(f, tools, linkCatcher(w, box))
     const close = el('button', 'lb-close', '×')
     close.type = 'button'
     close.setAttribute('aria-label', t('close'))
@@ -430,7 +446,7 @@
         openBigYt(w, at, (endAt) => { resumeAt = endAt || 0 })
       })
       tools.append(big, copyButton(w, media))
-      media.append(tools)
+      media.append(tools, linkCatcher(w, media))
 
       const meta = el('div', 'meta')
       meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
