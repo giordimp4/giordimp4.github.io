@@ -101,7 +101,7 @@ window.SITE = {
   // every card shows one big number (stat) and one line (result)
   campaigns: [
     { name: 'Roboquant', platform: 'Instagram · @alphazone.ai', type: 'Brand deal, paid per view', status: 'Finished', offline: true,
-      stat: { value: '2', label: 'sponsored videos' }, result: 'Both videos are in Work below' },
+      stat: { value: '200+', label: 'reels created', title: '200 to 300 reels for Roboquant' }, result: 'Plus stories, posts and many trial reels to test what works' },
     { name: 'CapCut', platform: 'Instagram · @creator.giordi', type: 'Paid UGC campaign', period: 'Since Nov 2026', status: 'Running',
       stat: { value: '253K', label: 'views', title: '253,000 views' }, result: '200K views in the first month' },
     { name: 'Manus', platform: '@giordi.ki', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial',
@@ -174,7 +174,7 @@ window.SITE = {
       metrics: [{ label: 'Views' }, { label: 'erreichte Accounts' }, { label: 'Ø Wiedergabezeit' }, { label: 'neue Follower' }, { label: 'Saves' }],
     },
     campaigns: [
-      { type: 'Brand Deal, bezahlt pro View', status: 'Abgeschlossen', stat: { label: 'gesponserte Videos' }, result: 'Beide Videos findest du unten bei Arbeiten' },
+      { type: 'Brand Deal, bezahlt pro View', status: 'Abgeschlossen', stat: { label: 'Reels erstellt', title: '200 bis 300 Reels für Roboquant' }, result: 'Dazu Stories, Posts und viele Trial Reels, um zu testen, was funktioniert' },
       { type: 'Bezahlte UGC-Kampagne', period: 'Seit Nov. 2026', status: 'Läuft', stat: { label: 'Views', title: '253.000 Views' }, result: '200K Views im ersten Monat' },
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Testphase', stat: { label: 'Wochen Testphase' }, result: 'Ziel: 100 Follower und 2 Videos über 10K Views' },
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Startet', stat: { label: 'Videos pro Woche' }, result: 'Erste Posts diese Woche' },
