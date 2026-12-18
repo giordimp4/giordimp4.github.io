@@ -25,7 +25,7 @@
       'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
       'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
       'accounts.h': "Accounts I've grown", 'accounts.p': 'I can start an account from zero and scale it.',
-      'work.h': 'Work', 'work.p': 'Short vertical videos. Tap one to play it.',
+      'work.h': 'Work', 'work.p': 'Short-form and long-form. Tap a video to play it.', 'longform.h': 'Long-form', watchYt: 'Watch on YouTube ↗',
       'services.h': 'What I make', 'services.p': 'Rates on request, depending on the number of videos and usage rights.',
       'about.h': 'About', 'contact.eyebrow': "Let's work together", 'contact.h': 'Have a product people should see?', 'footer.top': 'Back to top ↑',
       offline: 'Account offline', expand: 'Make it big', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
@@ -41,7 +41,7 @@
       'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
       'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
       'accounts.h': 'Accounts, die ich aufgebaut habe', 'accounts.p': 'Ich baue Accounts von null auf und skaliere sie.',
-      'work.h': 'Arbeiten', 'work.p': 'Kurze Hochkant-Videos. Antippen zum Abspielen.',
+      'work.h': 'Arbeiten', 'work.p': 'Kurz und lang. Antippen zum Abspielen.', 'longform.h': 'Lange Videos', watchYt: 'Auf YouTube ansehen ↗',
       'services.h': 'Was ich mache', 'services.p': 'Preise auf Anfrage, je nach Anzahl Videos und Nutzungsrechten.',
       'about.h': 'Über mich', 'contact.eyebrow': 'Lass uns zusammenarbeiten', 'contact.h': 'Du hast ein Produkt, das gesehen werden soll?', 'footer.top': 'Nach oben ↑',
       offline: 'Account offline', expand: 'Groß ansehen', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
@@ -287,6 +287,46 @@
     $('#work-grid').append(card)
   })
 
+  // long-form: wide 16:9 cards, the YouTube player loads only on click
+  if ((S.longform || []).length) {
+    $('#longform').hidden = false
+    if (S.longformNote) $('#longform-note').textContent = S.longformNote
+    for (const w of S.longform) {
+      const card = el('article', 'card lf-card')
+      const media = el('div', 'media wide')
+      const btn = el('button', 'poster')
+      btn.type = 'button'
+      btn.setAttribute('aria-label', w.title)
+      if (w.cover) {
+        const img = el('img')
+        Object.assign(img, { src: w.cover, alt: '', loading: 'lazy' })
+        btn.append(img)
+      }
+      btn.append(el('span', 'play'))
+      const src = embedUrl(w.url)
+      btn.addEventListener('click', () => {
+        const f = el('iframe')
+        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true, title: w.title })
+        btn.replaceWith(f)
+      })
+      media.append(btn)
+      const meta = el('div', 'meta')
+      meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
+      const links = el('div', 'ig-links')
+      const yt = el('a', '', t('watchYt'))
+      Object.assign(yt, { href: w.url, target: '_blank', rel: 'noopener' })
+      links.append(yt)
+      if (w.channel) {
+        const ch = el('a', '', w.channel.label + ' ↗')
+        Object.assign(ch, { href: w.channel.url, target: '_blank', rel: 'noopener' })
+        links.append(ch)
+      }
+      meta.append(links)
+      card.append(media, meta)
+      $('#longform-list').append(card)
+    }
+  }
+
   S.services.forEach((s, i) => {
     const d = el('div', 'service')
     d.append(el('span', 'num', String(i + 1).padStart(2, '0')), el('h3', '', s.title), el('p', '', s.text))
@@ -475,6 +515,15 @@
         d.append(v)
       }
       if (a.note) d.append(el('p', 'c-note', a.note))
+      if ((a.links || []).length) {
+        const links = el('div', 'ig-links')
+        for (const l of a.links) {
+          const x = el('a', '', l.label)
+          Object.assign(x, { href: l.url, target: '_blank', rel: 'noopener' })
+          links.append(x)
+        }
+        d.append(links)
+      }
       if (a.offline) d.append(offlineBadge())
       $('#account-list').append(d)
     }

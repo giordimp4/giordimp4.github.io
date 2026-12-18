@@ -15,7 +15,7 @@ window.SITE = {
 
   headline: 'Made to be watched.',
   intro:
-    "I'm Giordi. I make short vertical videos for apps, AI tools and products, the way real people talk about them. 9‑to‑5 by day, creating on the side, and I test everything I talk about.",
+    "I'm Giordi. I make short-form and long-form videos for apps, AI tools and products, the way real people talk about them. 9‑to‑5 by day, creating on the side, and I test everything I talk about.",
 
   // a PDF in this folder, e.g. 'media-kit.pdf'. Leave '' to hide the button.
   mediaKit: '',
@@ -44,6 +44,19 @@ window.SITE = {
     { title: 'GTA 6 will make us millionaires in 2027', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'videos/capcut-gta6.mp4?v=1', poster: 'images/capcut-gta6.jpg?v=1', ig: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
     { title: 'CapCut step by step tutorial', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'videos/capcut-tutorial.mp4?v=1', poster: 'images/capcut-tutorial.jpg?v=1', ig: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
   ],
+
+  // long-form videos (16:9), shown under the short videos in Work
+  longform: [
+    {
+      title: 'I Built a 1,508% Trading Strategy From My Phone',
+      brand: 'Roboquant',
+      type: 'YouTube · 10 min',
+      url: 'https://www.youtube.com/watch?v=CaWoJeFxCRw',
+      cover: 'https://i.ytimg.com/vi/CaWoJeFxCRw/maxresdefault.jpg',
+      channel: { label: '@alphazoneai0', url: 'https://www.youtube.com/@alphazoneai0' },
+    },
+  ],
+  longformNote: 'One of my earlier long-form videos. My editing today is a lot sharper and more professional.',
 
   // ---- RESULTS: only real numbers. Empty fields hide themselves. ----
   // when you started posting (shown as "since April 2026")
@@ -106,7 +119,7 @@ window.SITE = {
   },
 
   accounts: [
-    { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, offline: true },
+    { handle: '@alphazone.ai', links: [{ label: 'Same videos on YouTube ↗', url: 'https://www.youtube.com/@alphazoneai0' }], platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, offline: true },
     { handle: '@creator.giordi', url: 'https://www.instagram.com/creator.giordi/', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', startFollowers: 0, followers: 240, views: 253000 },
   ],
 
@@ -114,6 +127,7 @@ window.SITE = {
     { title: 'UGC video ads', text: 'Talking-head, voiceover or hands-on demo. Hook in the first 2 seconds, built for TikTok, Reels and Shorts.' },
     { title: 'AI tool & app demos', text: 'I show what the tool actually does, step by step, the way a curious user would find it.' },
     { title: 'Hook variations', text: 'Several openings for the same video, so you can test what stops the scroll.' },
+    { title: 'Long-form YouTube videos', text: 'Reviews, tutorials and build-along videos of 8 to 15 minutes, edited to keep people watching to the end.' },
     { title: 'Raw footage & usage rights', text: 'Raw clips for your editors, plus paid-ads usage (Spark Ads / whitelisting) on request.' },
   ],
 
@@ -141,7 +155,7 @@ window.SITE = {
     role: 'UGC Creator · KI-Tools · Side Hustles',
     headline: 'Gemacht, um gesehen zu werden.',
     intro:
-      'Ich bin Giordi. Ich mache kurze Hochkant-Videos für Apps, KI-Tools und Produkte, so wie echte Menschen darüber reden. Tagsüber 9‑to‑5, nebenbei Creator, und ich teste alles, worüber ich spreche.',
+      'Ich bin Giordi. Ich mache kurze und lange Videos für Apps, KI-Tools und Produkte, so wie echte Menschen darüber reden. Tagsüber 9‑to‑5, nebenbei Creator, und ich teste alles, worüber ich spreche.',
     heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant', 'CapCut-Tutorial · CapCut'],
     work: [
       { title: 'Die FXD-Sniper-Strategie im Test', type: 'Brand Deal · Split-Screen-Reaktion' },
@@ -166,11 +180,14 @@ window.SITE = {
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Startet', stat: { label: 'Videos pro Woche' }, result: 'Erste Posts diese Woche' },
     ],
     platforms: { note: 'Die Beispiele unten sind auf Instagram.' },
-    accounts: [{ niche: 'Trading-Bots & KI-Tools' }, { niche: 'CapCut UGC' }],
+    accounts: [{ niche: 'Trading-Bots & KI-Tools', links: [{ label: 'Dieselben Videos auf YouTube ↗' }] }, { niche: 'CapCut UGC' }],
+    longform: [{ type: 'YouTube · 10 Min.' }],
+    longformNote: 'Eines meiner früheren langen Videos. Heute schneide ich deutlich schärfer und professioneller.',
     services: [
       { title: 'UGC-Video-Ads', text: 'Talking Head, Voiceover oder Demo zum Anfassen. Hook in den ersten 2 Sekunden, gemacht für TikTok, Reels und Shorts.' },
       { title: 'KI-Tool- & App-Demos', text: 'Ich zeige, was das Tool wirklich kann, Schritt für Schritt, so wie ein neugieriger Nutzer es entdeckt.' },
       { title: 'Hook-Varianten', text: 'Mehrere Einstiege für dasselbe Video, damit du testen kannst, was das Scrollen stoppt.' },
+      { title: 'Lange YouTube-Videos', text: 'Reviews, Tutorials und Build-along-Videos von 8 bis 15 Minuten, so geschnitten, dass man bis zum Ende dranbleibt.' },
       { title: 'Rohmaterial & Nutzungsrechte', text: 'Rohclips für deine Editoren, dazu Nutzung für bezahlte Ads (Spark Ads / Whitelisting) auf Anfrage.' },
     ],
     about: [
