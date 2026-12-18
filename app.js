@@ -88,11 +88,18 @@
     // the progress bar and time under the phone follow the video
     const bar = document.querySelector('.player .bar i')
     const time = document.querySelector('.player .time')
+    const file = document.querySelector('.player .file')
     bar.style.animation = 'none'
     v.addEventListener('timeupdate', () => {
       if (!v.duration) return
       bar.style.width = (v.currentTime / v.duration) * 100 + '%'
       time.textContent = '0:' + String(Math.floor(v.currentTime)).padStart(2, '0')
+      const clips = S.heroClips || []
+      if (clips.length) {
+        const n = Math.min(clips.length - 1, Math.floor((v.currentTime / v.duration) * clips.length))
+        const label = `${String(n + 1).padStart(3, '0')}.mp4 · ${clips[n]}`
+        if (file.textContent !== label) file.textContent = label
+      }
     })
     $('#hero-screen').replaceChildren(v)
   }

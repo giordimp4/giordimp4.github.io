@@ -13,7 +13,7 @@ window.SITE = {
   email: 'giordi.mp4@protonmail.com',
   role: 'UGC creator · AI tools · side hustles',
 
-  headline: 'UGC that sounds like a real person. Because it is one.',
+  headline: 'Made to be watched.',
   intro:
     "I'm Giordi. I make short vertical videos for apps, AI tools and products, the way real people talk about them. 9-to-5 by day, creating on the side, and I test everything I talk about.",
 
@@ -23,6 +23,8 @@ window.SITE = {
   // shown in the phone on the right of the top section: an .mp4 in /videos, or '' for the animated placeholder
   heroVideo: 'videos/hero.mp4',
   heroPoster: 'images/hero.jpg',
+  // what plays in the phone, in order, 4 seconds each (the label under the phone follows it)
+  heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant'],
   // your photo for the About section, e.g. 'images/giordi.jpg'. '' shows your initial.
   photo: 'images/giordi.webp',
 
