@@ -25,7 +25,7 @@
       'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
       'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
       'accounts.h': "Accounts I've grown", 'accounts.p': 'I can start an account from zero and scale it.',
-      'work.h': 'Work', 'work.p': 'Short-form and long-form. Tap a video to play it.', 'longform.h': 'Long-form', watchYt: 'Watch on YouTube ↗', 'shortform.h': 'Short-form', 'shortform.p': 'Vertical videos for TikTok, Reels and Shorts.', 'hero.mine': 'My personal accounts', copyLink: 'Copy link', copied: 'Copied ✓',
+      'work.h': 'Work', 'work.p': 'Short-form and long-form. Tap a video to play it.', 'longform.h': 'Long-form', watchYt: 'Watch on YouTube ↗', 'shortform.h': 'Short-form', 'shortform.p': 'Vertical videos for TikTok, Reels and Shorts.', 'hero.mine': 'My personal accounts', copyLink: 'Copy link', copied: 'Link copied ✓', fullscreen: 'Full screen',
       'services.h': 'What I make', 'services.p': 'Rates on request, depending on the number of videos and usage rights.',
       'about.h': 'About', 'contact.eyebrow': "Let's work together", 'contact.h': 'Have a product people should see?', 'footer.top': 'Back to top ↑',
       offline: 'Account offline', expand: 'Make it big', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
@@ -41,7 +41,7 @@
       'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
       'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
       'accounts.h': 'Accounts, die ich aufgebaut habe', 'accounts.p': 'Ich baue Accounts von null auf und skaliere sie.',
-      'work.h': 'Arbeiten', 'work.p': 'Kurz und lang. Antippen zum Abspielen.', 'longform.h': 'Lange Videos', watchYt: 'Auf YouTube ansehen ↗', 'shortform.h': 'Kurze Videos', 'shortform.p': 'Hochkant-Videos für TikTok, Reels und Shorts.', 'hero.mine': 'Meine persönlichen Accounts', copyLink: 'Link kopieren', copied: 'Kopiert ✓',
+      'work.h': 'Arbeiten', 'work.p': 'Kurz und lang. Antippen zum Abspielen.', 'longform.h': 'Lange Videos', watchYt: 'Auf YouTube ansehen ↗', 'shortform.h': 'Kurze Videos', 'shortform.p': 'Hochkant-Videos für TikTok, Reels und Shorts.', 'hero.mine': 'Meine persönlichen Accounts', copyLink: 'Link kopieren', copied: 'Link kopiert ✓', fullscreen: 'Vollbild',
       'services.h': 'Was ich mache', 'services.p': 'Preise auf Anfrage, je nach Anzahl Videos und Nutzungsrechten.',
       'about.h': 'Über mich', 'contact.eyebrow': 'Lass uns zusammenarbeiten', 'contact.h': 'Du hast ein Produkt, das gesehen werden soll?', 'footer.top': 'Nach oben ↑',
       offline: 'Account offline', expand: 'Groß ansehen', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
@@ -293,74 +293,151 @@
     $('#work-grid').append(card)
   })
 
-  // long-form: wide 16:9 cards, the YouTube player loads only on click
+  // long-form: wide 16:9 cards, the YouTube player loads only on click.
+  // Our own "make it big" and "copy link" buttons sit on top of the player (top right),
+  // because YouTube's own buttons inside the player are blocked by some browsers.
+  const ICON_BIG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+  const ICON_LINK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+  const ICON_FULL = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/></svg>'
+  const ytAllow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share'
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true } catch {}
+    // older browsers and in-app views: copy through a hidden text field
+    const ta = el('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    Object.assign(ta.style, { position: 'fixed', top: '0', left: '0', opacity: '0' })
+    document.body.append(ta)
+    ta.select()
+    let ok = false
+    try { ok = document.execCommand('copy') } catch {}
+    ta.remove()
+    return ok
+  }
+
+  function toolButton(icon, label) {
+    const b = el('button', 'tool')
+    b.type = 'button'
+    b.innerHTML = icon
+    b.title = label
+    b.setAttribute('aria-label', label)
+    return b
+  }
+
+  // a small "Copied" note inside the player
+  function flash(box, text) {
+    box.querySelector('.lf-toast')?.remove()
+    const n = el('span', 'lf-toast', text)
+    box.append(n)
+    setTimeout(() => n.remove(), 2200)
+  }
+
+  function copyButton(w, box) {
+    const b = toolButton(ICON_LINK, t('copyLink'))
+    b.addEventListener('click', async (e) => {
+      e.stopPropagation()
+      const ok = await copyText(w.url)
+      flash(box, ok ? t('copied') : w.url)
+    })
+    return b
+  }
+
+  // the YouTube player tells us where it is (needs enablejsapi=1)
+  const ytTime = new WeakMap()
+  addEventListener('message', (e) => {
+    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return
+    let d
+    try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data } catch { return }
+    const t0 = d && d.info && d.info.currentTime
+    if (typeof t0 !== 'number') return
+    for (const f of document.querySelectorAll('iframe.yt')) if (f.contentWindow === e.source) ytTime.set(f, t0)
+  })
+  function ytFrame(w, start) {
+    const f = el('iframe', 'yt')
+    const u = new URL(embedUrl(w.url))
+    u.searchParams.set('enablejsapi', '1')
+    u.searchParams.set('origin', location.origin)
+    u.searchParams.set('rel', '0')
+    if (start > 1) u.searchParams.set('start', String(Math.floor(start)))
+    Object.assign(f, { src: u.href, allow: ytAllow, allowFullscreen: true, title: w.title })
+    f.addEventListener('load', () => {
+      // ask the player to send its time
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*') } catch {}
+    })
+    return f
+  }
+
+  function openBigYt(w, start, onClose) {
+    const dlg = el('dialog', 'vbox wide')
+    const box = el('div', 'lf-big')
+    const f = ytFrame(w, start)
+    const tools = el('div', 'lf-tools')
+    const full = toolButton(ICON_FULL, t('fullscreen'))
+    full.addEventListener('click', () => {
+      if (document.fullscreenElement) return document.exitFullscreen()
+      if (dlg.classList.contains('max')) return dlg.classList.remove('max')
+      // real full screen where the browser allows it, otherwise fill the whole window
+      // (some in-app browsers never answer the request, so don't wait for it)
+      try { Promise.resolve((box.requestFullscreen || box.webkitRequestFullscreen).call(box)).catch(() => {}) } catch {}
+      setTimeout(() => { if (!document.fullscreenElement) dlg.classList.add('max') }, 300)
+    })
+    tools.append(copyButton(w, box), full)
+    box.append(f, tools)
+    const close = el('button', 'lb-close', '×')
+    close.type = 'button'
+    close.setAttribute('aria-label', t('close'))
+    close.addEventListener('click', () => dlg.close())
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+    dlg.addEventListener('close', () => { onClose(ytTime.get(f) || start); dlg.remove() })
+    dlg.append(close, box, el('p', 'vbox-cap', [w.title, w.brand].filter(Boolean).join(' · ')))
+    document.body.append(dlg)
+    dlg.showModal()
+  }
+
   if ((S.longform || []).length) {
     $('#longform').hidden = false
     if (S.longformNote) $('#longform-note').textContent = S.longformNote
     for (const w of S.longform) {
       const card = el('article', 'card lf-card')
       const media = el('div', 'media wide')
-      const btn = el('button', 'poster')
-      btn.type = 'button'
-      btn.setAttribute('aria-label', w.title)
+      const poster = el('button', 'poster')
+      poster.type = 'button'
+      poster.setAttribute('aria-label', w.title)
       if (w.cover) {
         const img = el('img')
         Object.assign(img, { src: w.cover, alt: '', loading: 'lazy' })
-        btn.append(img)
+        poster.append(img)
       }
-      btn.append(el('span', 'play'))
-      const src = embedUrl(w.url)
-      btn.addEventListener('click', () => {
-        const f = el('iframe')
-        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share', allowFullscreen: true, title: w.title })
-        btn.replaceWith(f)
+      poster.append(el('span', 'play'))
+      let resumeAt = 0
+      const play = () => {
+        const f = ytFrame(w, resumeAt)
+        poster.replaceWith(f)
+      }
+      poster.addEventListener('click', play)
+      media.append(poster)
+
+      // buttons on top of the player, always visible, also while it plays
+      const tools = el('div', 'lf-tools')
+      const big = toolButton(ICON_BIG, t('expand'))
+      big.addEventListener('click', (e) => {
+        e.stopPropagation()
+        const f = media.querySelector('iframe')
+        const at = f ? ytTime.get(f) || resumeAt : resumeAt
+        // stop the small player so only one plays
+        if (f) f.replaceWith(poster)
+        openBigYt(w, at, (endAt) => { resumeAt = endAt || 0 })
       })
-      media.append(btn)
+      tools.append(big, copyButton(w, media))
+      media.append(tools)
+
       const meta = el('div', 'meta')
       meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
       const links = el('div', 'ig-links')
       const yt = el('a', '', t('watchYt'))
       Object.assign(yt, { href: w.url, target: '_blank', rel: 'noopener' })
       links.append(yt)
-      // our own buttons: YouTube's copy and fullscreen buttons inside the player are blocked by some browsers
-      const big = el('button', '', '⤢ ' + t('expand'))
-      big.type = 'button'
-      big.addEventListener('click', () => {
-        card.querySelector('iframe')?.remove()
-        if (!media.querySelector('.poster')) media.append(btn)
-        const dlg = el('dialog', 'vbox wide')
-        const f = el('iframe')
-        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share', allowFullscreen: true, title: w.title })
-        const close = el('button', 'lb-close', '×')
-        close.type = 'button'
-        close.setAttribute('aria-label', t('close'))
-        close.addEventListener('click', () => dlg.close())
-        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
-        dlg.addEventListener('close', () => dlg.remove())
-        dlg.append(close, f, el('p', 'vbox-cap', [w.title, w.brand].filter(Boolean).join(' · ')))
-        document.body.append(dlg)
-        dlg.showModal()
-      })
-      links.append(big)
-      const copy = el('button', '', t('copyLink'))
-      copy.type = 'button'
-      copy.addEventListener('click', async () => {
-        let ok = false
-        try { await navigator.clipboard.writeText(w.url); ok = true } catch {}
-        if (!ok) {
-          // older browsers and in-app views: copy through a hidden text field
-          const ta = el('textarea')
-          ta.value = w.url
-          Object.assign(ta.style, { position: 'fixed', opacity: '0' })
-          document.body.append(ta)
-          ta.select()
-          try { ok = document.execCommand('copy') } catch {}
-          ta.remove()
-        }
-        copy.textContent = ok ? t('copied') : w.url
-        setTimeout(() => (copy.textContent = t('copyLink')), 2200)
-      })
-      links.append(copy)
       if (w.channel) {
         const ch = el('a', '', w.channel.label + ' ↗')
         Object.assign(ch, { href: w.channel.url, target: '_blank', rel: 'noopener' })
