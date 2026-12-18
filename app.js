@@ -73,10 +73,12 @@
   document.querySelectorAll('[data-lang]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === LANG))
     b.addEventListener('click', () => {
+      if (b.dataset.lang === LANG) return
       try { localStorage.setItem('lang', b.dataset.lang) } catch {}
+      // put ?lang= in the address: a new address always loads the page again (a changed #hash alone would not)
       const u = new URL(location.href)
-      u.searchParams.delete('lang')
-      location.replace(u.pathname + u.search + u.hash)
+      u.searchParams.set('lang', b.dataset.lang)
+      location.href = u.pathname + u.search + u.hash
     })
   })
   $('#year').textContent = new Date().getFullYear()
@@ -202,7 +204,7 @@
     const instant = src0 && /instagram\.com/.test(src0)
     if (!instant) media.append(el('span', 'file', `${String(i + 1).padStart(3, '0')}.mp4`))
     if (w.spec) media.append(el('span', 'spec', 'Spec'))
-    const isFile = w.url && /\.(mp4|webm|mov)$/i.test(w.url)
+    const isFile = w.url && /\.(mp4|webm|mov)(\?.*)?$/i.test(w.url)
     if (instant) {
       // Instagram: show the post from the start, and let it tell us its height
       media.classList.add('embed')
@@ -307,10 +309,10 @@
     if (R.since) $('#since-line').textContent = t('sinceLine', longMonth(R.since))
 
     const tiles = [
-      totalViews && { value: compact(totalViews), label: t('lifetime'), title: nf.format(totalViews) + ' views' },
+      totalViews && { value: compact(totalViews), label: t('lifetime'), title: nf.format(totalViews) + ' ' + t('views') },
       R.campaigns.length && { value: String(R.campaigns.length), label: R.campaigns.length === 1 ? t('campaign') : t('campaigns') },
       R.accounts.length && { value: String(R.accounts.length), label: R.accounts.length === 1 ? t('accountGrown') : t('accountsGrown') },
-      R.followers && { value: compact(R.followers), label: t('followers'), title: nf.format(R.followers) + ' followers' },
+      R.followers && { value: compact(R.followers), label: t('followers'), title: nf.format(R.followers) + ' ' + t('followers') },
     ]
       .filter(Boolean)
       .concat(S.results || [])

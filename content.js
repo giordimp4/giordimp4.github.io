@@ -21,8 +21,8 @@ window.SITE = {
   mediaKit: '',
 
   // shown in the phone on the right of the top section: an .mp4 in /videos, or '' for the animated placeholder
-  heroVideo: 'videos/hero.mp4',
-  heroPoster: 'images/hero.jpg',
+  heroVideo: 'videos/hero.mp4?v=2',
+  heroPoster: 'images/hero.jpg?v=2',
   // what plays in the phone, in order, 4 seconds each (the label under the phone follows it)
   heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant', 'CapCut tutorial · CapCut'],
   // your photo for the About section, e.g. 'images/giordi.jpg'. '' shows your initial.
@@ -39,8 +39,8 @@ window.SITE = {
 
   // 6 to 12 of your best pieces. spec: true = made as a sample, not paid
   work: [
-    { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-fxd-sniper.mp4', poster: 'images/roboquant-fxd-sniper.jpg' },
-    { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-rp-profits.mp4', poster: 'images/roboquant-rp-profits.jpg' },
+    { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-fxd-sniper.mp4?v=2', poster: 'images/roboquant-fxd-sniper.jpg?v=2' },
+    { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-rp-profits.mp4?v=2', poster: 'images/roboquant-rp-profits.jpg?v=2' },
     { title: 'GTA 6 will make us millionaires in 2027', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
     { title: 'CapCut step by step tutorial', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
   ],
