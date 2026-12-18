@@ -89,13 +89,20 @@ window.SITE = {
       stat: { value: '2', label: 'sponsored videos' }, result: 'Both videos are in Work below' },
     { name: 'CapCut', platform: 'Instagram · @creator.giordi', type: 'Paid UGC campaign', period: 'Since Nov 2026', status: 'Running',
       stat: { value: '253K', label: 'views', title: '253,000 views' }, result: '200K views in the first month' },
-    { name: 'Manus', platform: '@giordi.ai', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial',
+    { name: 'Manus', platform: '@giordi.ki', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial',
       stat: { value: '3', label: 'week trial' }, result: 'Goal: 100 followers and 2 videos over 10K views' },
     { name: 'OpenArt', platform: '@giordi.ugc', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Starting',
       stat: { value: '7', label: 'videos a week' }, result: 'First posts this week' },
   ],
 
   // accounts you built up: proof that you can grow and scale accounts
+  // which platforms you grow accounts on, shown above the account cards
+  platforms: {
+    main: ['Instagram', 'TikTok', 'YouTube'],
+    onRequest: ['Facebook', 'X'],
+    note: 'The examples below are on Instagram.',
+  },
+
   accounts: [
     { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, offline: true },
     { handle: '@creator.giordi', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', startFollowers: 0, followers: 240, views: 253000 },

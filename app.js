@@ -85,6 +85,15 @@
     const v = el('video')
     Object.assign(v, { src: S.heroVideo, muted: true, loop: true, autoplay: true, playsInline: true })
     if (S.heroPoster) v.poster = S.heroPoster
+    // the progress bar and time under the phone follow the video
+    const bar = document.querySelector('.player .bar i')
+    const time = document.querySelector('.player .time')
+    bar.style.animation = 'none'
+    v.addEventListener('timeupdate', () => {
+      if (!v.duration) return
+      bar.style.width = (v.currentTime / v.duration) * 100 + '%'
+      time.textContent = '0:' + String(Math.floor(v.currentTime)).padStart(2, '0')
+    })
     $('#hero-screen').replaceChildren(v)
   }
 
@@ -150,6 +159,20 @@
     const meta = el('div', 'meta')
     meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
     if (w.offline) meta.append(offlineBadge())
+    if (instant) {
+      // our own links: Instagram's buttons inside the embed can be blocked by some browsers
+      const links = el('div', 'ig-links')
+      const reel = el('a', '', 'Watch on Instagram ↗')
+      Object.assign(reel, { href: w.url.split('?')[0], target: '_blank', rel: 'noopener' })
+      links.append(reel)
+      const handle = (w.type || '').match(/@([\w.]+)/)
+      if (handle) {
+        const prof = el('a', '', `@${handle[1]} ↗`)
+        Object.assign(prof, { href: `https://www.instagram.com/${handle[1]}/`, target: '_blank', rel: 'noopener' })
+        links.append(prof)
+      }
+      meta.append(links)
+    }
     card.append(media, meta)
     $('#work-grid').append(card)
   })
@@ -292,6 +315,15 @@
       if (c.result) foot.append(el('p', 'c-result', c.result))
       d.append(foot)
       $('#campaign-list').append(d)
+    }
+
+    // platforms I grow accounts on
+    if (S.platforms && R.accounts.length) {
+      const p = $('#platforms')
+      p.append(el('span', 'pl-label', 'I grow accounts on'))
+      for (const n of S.platforms.main || []) p.append(el('span', 'pill pl-main', n))
+      for (const n of S.platforms.onRequest || []) p.append(el('span', 'pill pl-req', n + ' on request'))
+      if (S.platforms.note) p.append(el('span', 'pl-note', S.platforms.note))
     }
 
     // accounts
