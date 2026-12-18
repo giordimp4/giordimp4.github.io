@@ -242,3 +242,11 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 /* languages row in About */
 .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
 .langs .pill small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+
+/* make a video big: our own view, works where the browser's fullscreen is blocked */
+.media .expand { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(4px); }
+.media .expand:hover { background: var(--sun); border-color: var(--sun); color: #1a0f04; }
+.vbox { border: 0; padding: 0; background: transparent; overflow: visible; max-width: 96vw; max-height: 96vh; }
+.vbox::backdrop { background: rgba(5, 6, 10, 0.9); backdrop-filter: blur(6px); }
+.vbox video { display: block; height: min(86vh, calc(96vw * 16 / 9)); aspect-ratio: 9 / 16; width: auto; max-width: 96vw; border-radius: 18px; background: #000; object-fit: contain; }
+.vbox-cap { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }

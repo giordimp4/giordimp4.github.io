@@ -161,7 +161,7 @@ window.SITE = {
     },
     campaigns: [
       { type: 'Brand Deal, bezahlt pro View', status: 'Abgeschlossen', stat: { label: 'gesponserte Videos' }, result: 'Beide Videos findest du unten bei Arbeiten' },
-      { type: 'Bezahlte UGC-Kampagne', period: 'Seit Nov. 2026', status: 'Läuft', stat: { label: 'Views' }, result: '200K Views im ersten Monat' },
+      { type: 'Bezahlte UGC-Kampagne', period: 'Seit Nov. 2026', status: 'Läuft', stat: { label: 'Views', title: '253.000 Views' }, result: '200K Views im ersten Monat' },
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Testphase', stat: { label: 'Wochen Testphase' }, result: 'Ziel: 100 Follower und 2 Videos über 10K Views' },
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Startet', stat: { label: 'Videos pro Woche' }, result: 'Erste Posts diese Woche' },
     ],

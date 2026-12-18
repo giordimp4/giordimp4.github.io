@@ -1,10 +1,10 @@
 // Builds the page from content.js. You shouldn't need to edit this file.
 ;(() => {
-  // ---------- language: ?lang=de, then the last choice, then the browser's language ----------
+  // ---------- language: ?lang=de, then the last choice, otherwise English ----------
   const pick = (v) => (v === 'de' || v === 'en' ? v : null)
   let saved = null
   try { saved = localStorage.getItem('lang') } catch {}
-  const LANG = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || (/^de\b/i.test(navigator.language || '') ? 'de' : 'en')
+  const LANG = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || 'en'
   document.documentElement.lang = LANG
   // German texts in content.js (SITE.de) replace the English ones; lists are matched item by item
   const merge = (base, over) => {
@@ -28,7 +28,7 @@
       'work.h': 'Work', 'work.p': 'Short vertical videos. Tap one to play it.',
       'services.h': 'What I make', 'services.p': 'Rates on request, depending on the number of videos and usage rights.',
       'about.h': 'About', 'contact.eyebrow': "Let's work together", 'contact.h': 'Have a product people should see?', 'footer.top': 'Back to top ↑',
-      offline: 'Account offline', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
+      offline: 'Account offline', expand: 'Make it big', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
       lifetime: 'lifetime views', campaign: 'campaign', campaigns: 'campaigns', accountGrown: 'account grown', accountsGrown: 'accounts grown', followers: 'followers',
       views: 'views', followersGained: 'followers gained', since: 'since', inMonths: (n) => ` in ${n} month${n > 1 ? 's' : ''}`,
       sinceLine: (m) => `Since ${m}, all my accounts together.`, chartSub: (a, b) => `All accounts, ${a} – ${b}`, chartAria: (a, b) => `Views per month, ${a} to ${b}`,
@@ -44,7 +44,7 @@
       'work.h': 'Arbeiten', 'work.p': 'Kurze Hochkant-Videos. Antippen zum Abspielen.',
       'services.h': 'Was ich mache', 'services.p': 'Preise auf Anfrage, je nach Anzahl Videos und Nutzungsrechten.',
       'about.h': 'Über mich', 'contact.eyebrow': 'Lass uns zusammenarbeiten', 'contact.h': 'Du hast ein Produkt, das gesehen werden soll?', 'footer.top': 'Nach oben ↑',
-      offline: 'Account offline', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
+      offline: 'Account offline', expand: 'Groß ansehen', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
       lifetime: 'Views insgesamt', campaign: 'Kampagne', campaigns: 'Kampagnen', accountGrown: 'Account aufgebaut', accountsGrown: 'Accounts aufgebaut', followers: 'Follower',
       views: 'Views', followersGained: 'neue Follower', since: 'seit', inMonths: (n) => ` in ${n} Monat${n > 1 ? 'en' : ''}`,
       sinceLine: (m) => `Seit ${m}, alle meine Accounts zusammen.`, chartSub: (a, b) => `Alle Accounts, ${a} – ${b}`, chartAria: (a, b) => `Views pro Monat, ${a} bis ${b}`,
@@ -75,10 +75,11 @@
     b.addEventListener('click', () => {
       if (b.dataset.lang === LANG) return
       try { localStorage.setItem('lang', b.dataset.lang) } catch {}
-      // put ?lang= in the address: a new address always loads the page again (a changed #hash alone would not)
+      // stay where you are: remember the scroll position, drop the #section so the page doesn't jump to it
+      try { sessionStorage.setItem('restoreY', String(Math.round(scrollY))) } catch {}
       const u = new URL(location.href)
       u.searchParams.set('lang', b.dataset.lang)
-      location.href = u.pathname + u.search + u.hash
+      location.href = u.pathname + u.search
     })
   })
   $('#year').textContent = new Date().getFullYear()
@@ -188,6 +189,30 @@
         { title: 'An AI tool demo', brand: 'Example', type: 'This slot only shows on your computer', example: true },
         { title: 'A hook test', brand: 'Example', type: 'Empty slots hide on the live site', example: true },
       ]
+  function openBig(small, w) {
+    const dlg = el('dialog', 'vbox')
+    const v = el('video')
+    Object.assign(v, { src: small.currentSrc || w.url, controls: true, playsInline: true, autoplay: true })
+    if (w.poster) v.poster = w.poster
+    v.setAttribute('controlslist', 'nofullscreen')
+    const start = small.currentTime || 0
+    v.addEventListener('loadedmetadata', () => { v.currentTime = start }, { once: true })
+    small.pause()
+    const close = el('button', 'lb-close', '×')
+    close.type = 'button'
+    close.setAttribute('aria-label', t('close'))
+    close.addEventListener('click', () => dlg.close())
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+    dlg.addEventListener('close', () => {
+      small.currentTime = v.currentTime
+      v.pause()
+      dlg.remove()
+    })
+    const cap = el('p', 'vbox-cap', [w.title, w.brand].filter(Boolean).join(' · '))
+    dlg.append(close, v, cap)
+    document.body.append(dlg)
+    dlg.showModal()
+  }
   const igFrames = []
   window.addEventListener('message', (e) => {
     if (!/instagram\.com$/.test(new URL(e.origin).hostname)) return
@@ -217,6 +242,15 @@
       const v = el('video')
       Object.assign(v, { src: w.url, controls: true, preload: w.poster ? 'none' : 'metadata', playsInline: true })
       if (w.poster) v.poster = w.poster
+      // our own "make it big" view: the browser's fullscreen button is blocked in some browsers and in-app views
+      v.setAttribute('controlslist', 'nofullscreen')
+      const big = el('button', 'expand', '⤢')
+      big.type = 'button'
+      big.title = t('expand')
+      big.setAttribute('aria-label', t('expand'))
+      big.addEventListener('click', () => openBig(v, w))
+      v.addEventListener('dblclick', () => openBig(v, w))
+      media.append(big)
       media.append(v)
     } else {
       const btn = el('button', 'poster')
@@ -560,5 +594,16 @@
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(draw)
     }).observe(box)
+  }
+
+  // after a language switch, go back to where the visitor was
+  let restoreY = null
+  try { restoreY = sessionStorage.getItem('restoreY'); sessionStorage.removeItem('restoreY') } catch {}
+  if (restoreY != null) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    const y = Number(restoreY) || 0
+    const go = () => window.scrollTo({ top: y, behavior: 'instant' })
+    requestAnimationFrame(go)
+    window.addEventListener('load', go, { once: true })
   }
 })()
