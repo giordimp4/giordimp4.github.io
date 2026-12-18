@@ -23,7 +23,7 @@ window.SITE = {
   // shown in the phone on the right of the top section: an .mp4 in /videos, or '' for the animated placeholder
   heroVideo: '',
   // your photo for the About section, e.g. 'images/giordi.jpg'. '' shows your initial.
-  photo: '',
+  photo: 'images/giordi.webp',
 
   socials: [
     { label: 'Instagram', url: 'https://www.instagram.com/giordi.mp4' },
