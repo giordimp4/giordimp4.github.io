@@ -110,7 +110,8 @@
     const isFile = w.url && /\.(mp4|webm|mov)$/i.test(w.url)
     if (isFile) {
       const v = el('video')
-      Object.assign(v, { src: w.url, controls: true, preload: 'metadata', playsInline: true })
+      Object.assign(v, { src: w.url, controls: true, preload: w.poster ? 'none' : 'metadata', playsInline: true })
+      if (w.poster) v.poster = w.poster
       media.append(v)
     } else {
       const btn = el('button', 'poster')
@@ -179,7 +180,7 @@
 
     const tiles = [
       totalViews && { value: compact(totalViews), label: 'lifetime views', title: nf.format(totalViews) + ' views' },
-      R.campaigns.length && { value: String(R.campaigns.length), label: R.campaigns.length === 1 ? 'campaign done' : 'campaigns done' },
+      R.campaigns.length && { value: String(R.campaigns.length), label: R.campaigns.length === 1 ? 'campaign' : 'campaigns' },
       R.accounts.length && { value: String(R.accounts.length), label: R.accounts.length === 1 ? 'account grown' : 'accounts grown' },
       R.followers && { value: compact(R.followers), label: 'followers', title: nf.format(R.followers) + ' followers' },
     ]
@@ -190,6 +191,26 @@
       if (t.title) d.title = t.title
       d.append(el('strong', '', t.value), el('span', '', t.label))
       $('#stats').append(d)
+    }
+
+    // best reel: one standout video with its numbers
+    if (S.topReel && !example) {
+      const t = S.topReel
+      const d = el('article', 'campaign top-reel')
+      const top = el('div', 'c-top')
+      top.append(el('h3', '', t.title || 'Best reel'))
+      if (t.platform) top.append(el('span', 'pill', t.platform))
+      d.append(top)
+      if (t.sub) d.append(el('p', 'c-sub', t.sub))
+      const row = el('div', 'tr-metrics')
+      for (const m of t.metrics || []) {
+        const v = el('div', 'c-views')
+        if (m.title) v.title = m.title
+        v.append(el('strong', '', m.value), el('span', '', m.label))
+        row.append(v)
+      }
+      d.append(row)
+      $('#stats').after(d)
     }
 
     // campaigns
@@ -229,7 +250,7 @@
         const g = el('div', 'growth')
         g.append(el('strong', '', `+${compact(a.followers - start)}`), el('span', '', 'followers gained'))
         d.append(g)
-        const months = a.since ? monthsSince(a.since) : null
+        const months = a.months ?? (a.since ? monthsSince(a.since) : null)
         d.append(el('p', 'c-sub', `${nf.format(start)} → ${nf.format(a.followers)}` + (months ? ` in ${months} month${months > 1 ? 's' : ''}` : '')))
       }
       if (a.views != null) {
@@ -237,6 +258,7 @@
         v.append(el('strong', '', compact(a.views)), document.createTextNode(' views'))
         d.append(v)
       }
+      if (a.note) d.append(el('p', 'c-note', a.note))
       $('#account-list').append(d)
     }
 
@@ -255,7 +277,7 @@
     const tbody = el('tbody')
     data.forEach((d, i) => {
       const tr = el('tr')
-      tr.append(el('td', '', longMonth(d.month)), el('td', '', nf.format(d.views)), el('td', '', change(i) || '–'))
+      tr.append(el('td', '', longMonth(d.month)), el('td', '', nf.format(d.views)), el('td', '', [change(i), d.note].filter(Boolean).join(' · ') || '–'))
       tbody.append(tr)
     })
     table.append(thead, tbody)
@@ -327,15 +349,17 @@
         const skip = narrow && data.length > 8 && i % 2 === 1 && i !== data.length - 1
         if (!skip) svg.append(svgEl('text', { x: cx, y: H - 10, 'text-anchor': 'middle', class: 'tick' }, showYear && !narrow ? `${monthName(d.month)} ${String(yy).slice(2)}` : monthName(d.month)))
 
+        if (!d.views && d.note) svg.append(svgEl('text', { x: cx, y: y(0) - 8, 'text-anchor': 'middle', class: 'tick' }, '–'))
         if (i === data.length - 1 || i === maxI)
           svg.append(svgEl('text', { x: cx, y: yt - 9, 'text-anchor': 'middle', class: 'val' }, compact(d.views)))
 
-        const hit = svgEl('rect', { x: m.l + slot * i, y: m.t - 20, width: slot, height: ih + 20, class: 'hit', tabindex: 0, 'aria-label': `${longMonth(d.month)}: ${nf.format(d.views)} views` })
+        const hit = svgEl('rect', { x: m.l + slot * i, y: m.t - 20, width: slot, height: ih + 20, class: 'hit', tabindex: 0, 'aria-label': `${longMonth(d.month)}: ${nf.format(d.views)} views${d.note ? ', ' + d.note : ''}` })
         const show = () => {
           bars.forEach((b, j) => b.classList.toggle('dim', j !== i))
           tip.replaceChildren(el('strong', '', longMonth(d.month)), el('span', '', `${nf.format(d.views)} views`))
           const c = change(i)
           if (c) tip.append(el('em', '', c))
+          if (d.note) tip.append(el('small', '', d.note))
           tip.hidden = false
           const bx = box.offsetLeft + cx
           const tw = tip.offsetWidth

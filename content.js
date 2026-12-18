@@ -32,11 +32,14 @@ window.SITE = {
   ],
 
   // campaigns / brands you have created for (only real ones!)
-  brands: ['CapCut', 'OpenArt'],
+  brands: ['Roboquant', 'CapCut', 'Manus', 'OpenArt'],
 
   // 6 to 12 of your best pieces. spec: true = made as a sample, not paid
   work: [
-    // { title: 'Editing a reel in 60 seconds', brand: 'CapCut', type: 'UGC ad', url: 'https://www.tiktok.com/@giordi.mp4/video/1234567890', spec: false },
+    { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', url: 'videos/roboquant-fxd-sniper.mp4', poster: 'images/roboquant-fxd-sniper.jpg' },
+    { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', url: 'videos/roboquant-rp-profits.mp4', poster: 'images/roboquant-rp-profits.jpg' },
+    { title: 'CapCut reel', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
+    { title: 'CapCut reel', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
   ],
 
   // ---- RESULTS: only real numbers. Empty fields hide themselves. ----
@@ -48,19 +51,45 @@ window.SITE = {
   followers: null,
 
   // views per month, all accounts together → the "Views since April" chart
+  // @alphazone.ai (Apr – 4 Dec) + @creator.giordi (CapCut, from Nov)
   monthlyViews: [
-    // { month: '2026-04', views: 1200 },
-    // { month: '2026-05', views: 8400 },
+    { month: '2026-04', views: 183000 },
+    { month: '2026-05', views: 308000 },
+    { month: '2026-06', views: 250000 },
+    { month: '2026-07', views: 230000 },
+    { month: '2026-08', views: 144000 },
+    { month: '2026-09', views: 197000 },
+    { month: '2026-10', views: 0, note: 'main account offline this month' },
+    { month: '2026-11', views: 913000, note: '713K @alphazone.ai + 200K @creator.giordi' },
+    { month: '2026-12', views: 113000, note: 'so far: 60K @alphazone.ai (until 4 Dec) + 53K @creator.giordi' },
   ],
+
+  // one standout video with its numbers (from Instagram insights)
+  topReel: {
+    title: 'Best reel: the equity-curve video',
+    platform: 'Instagram',
+    sub: '@alphazone.ai · trading bots niche',
+    metrics: [
+      { value: '123.7K', label: 'views', title: '123,725 views' },
+      { value: '91.7K', label: 'accounts reached', title: '91,709 accounts reached' },
+      { value: '51s', label: 'average watch time' },
+      { value: '819', label: 'new followers' },
+      { value: '6K', label: 'saves' },
+    ],
+  },
 
   // every campaign you've done (the count on the site is automatic)
   campaigns: [
-    // { name: 'CapCut UGC', platform: 'TikTok', type: 'Paid UGC campaign', period: 'Oct – Dec 2026', views: 310000, result: '12 videos approved', status: 'Running' },
+    { name: 'Roboquant', platform: 'Instagram · @alphazone.ai', type: 'Brand deal, paid per view' },
+    { name: 'CapCut', platform: 'Instagram · @creator.giordi', type: 'Paid UGC campaign', period: 'Since Nov 2026', views: 253000, status: 'Running' },
+    { name: 'Manus', platform: '@giordi.ai', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial' },
+    { name: 'OpenArt', platform: '@giordi.ugc', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Starting' },
   ],
 
   // accounts you built up: proof that you can grow and scale accounts
   accounts: [
-    // { handle: '@giordi.mp4', platform: 'TikTok', niche: 'AI tools', since: '2026-04', startFollowers: 0, followers: 12400, views: 900000 },
+    { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, note: 'Account offline since December 2026' },
+    { handle: '@creator.giordi', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', views: 253000 },
   ],
 
   services: [
@@ -71,7 +100,8 @@ window.SITE = {
   ],
 
   about: [
-    'I have been creating content for 9 months, next to a full-time job. I get paid through UGC, AI creator campaigns, affiliate links and referrals.',
+    'I have been creating content for 9 months, next to a full-time job. My first account, @alphazone.ai, grew from 0 to 8.6K followers and over 2 million views, and landed a paid brand deal with Roboquant.',
+    'Today I create UGC for CapCut, Manus and OpenArt, and I also earn through affiliate links and referrals.',
     'That is my angle: I only talk about things I really use, and I show real results. Brands get videos that feel like a recommendation from a friend, not an ad.',
   ],
 

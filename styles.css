@@ -178,3 +178,9 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 .growth strong { color: var(--sun); }
 .acc-views { color: var(--muted); font-size: 14px; margin-top: 4px; }
 .acc-views strong { color: var(--text); }
+
+/* best reel + notes */
+.top-reel { margin: 18px 0 8px; border-color: color-mix(in srgb, var(--sun) 40%, transparent); }
+.tr-metrics { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 14px; }
+.c-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.chart-tip small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
