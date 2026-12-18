@@ -232,3 +232,13 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 .pill.pl-req { border-style: dashed; }
 .pl-note { flex-basis: 100%; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .player .bar i { transition: width 0.25s linear; }
+
+/* EN | DE switch */
+.lang-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
+.lang-switch button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; cursor: pointer; }
+.lang-switch button[aria-pressed='true'] { background: var(--text); color: #0b0c12; }
+.lang-switch button:hover:not([aria-pressed='true']) { color: var(--text); }
+
+/* languages row in About */
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.langs .pill small { font-weight: 500; color: var(--muted); margin-left: 4px; }

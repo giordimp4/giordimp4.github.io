@@ -1,6 +1,62 @@
 // Builds the page from content.js. You shouldn't need to edit this file.
 ;(() => {
-  const S = window.SITE
+  // ---------- language: ?lang=de, then the last choice, then the browser's language ----------
+  const pick = (v) => (v === 'de' || v === 'en' ? v : null)
+  let saved = null
+  try { saved = localStorage.getItem('lang') } catch {}
+  const LANG = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || (/^de\b/i.test(navigator.language || '') ? 'de' : 'en')
+  document.documentElement.lang = LANG
+  // German texts in content.js (SITE.de) replace the English ones; lists are matched item by item
+  const merge = (base, over) => {
+    if (over == null) return base
+    if (Array.isArray(base) && Array.isArray(over)) return base.map((b, i) => merge(b, over[i])).concat(over.slice(base.length))
+    if (base && typeof base === 'object' && typeof over === 'object' && !Array.isArray(over)) {
+      const out = { ...base }
+      for (const k in over) out[k] = merge(base[k], over[k])
+      return out
+    }
+    return over
+  }
+  const S = LANG === 'de' ? merge(window.SITE, window.SITE.de) : window.SITE
+  const UI = {
+    en: {
+      'nav.results': 'Results', 'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.cta': 'Work with me',
+      'hero.see': 'See my work', 'hero.touch': 'Get in touch', 'hero.kit': 'Media kit ↓', 'hero.for': 'Creating for',
+      'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
+      'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
+      'accounts.h': "Accounts I've grown", 'accounts.p': 'I can start an account from zero and scale it.',
+      'work.h': 'Work', 'work.p': 'Short vertical videos. Tap one to play it.',
+      'services.h': 'What I make', 'services.p': 'Rates on request, depending on the number of videos and usage rights.',
+      'about.h': 'About', 'contact.eyebrow': "Let's work together", 'contact.h': 'Have a product people should see?', 'footer.top': 'Back to top ↑',
+      offline: 'Account offline', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
+      lifetime: 'lifetime views', campaign: 'campaign', campaigns: 'campaigns', accountGrown: 'account grown', accountsGrown: 'accounts grown', followers: 'followers',
+      views: 'views', followersGained: 'followers gained', since: 'since', inMonths: (n) => ` in ${n} month${n > 1 ? 's' : ''}`,
+      sinceLine: (m) => `Since ${m}, all my accounts together.`, chartSub: (a, b) => `All accounts, ${a} – ${b}`, chartAria: (a, b) => `Views per month, ${a} to ${b}`,
+      month: 'Month', change: 'Change', vs: 'vs', growOn: 'I grow accounts on', onRequest: 'on request', languages: 'Languages',
+      mailSubject: 'Collaboration with ', title: 'UGC creator',
+    },
+    de: {
+      'nav.results': 'Ergebnisse', 'nav.work': 'Arbeiten', 'nav.services': 'Angebot', 'nav.about': 'Über mich', 'nav.cta': 'Zusammenarbeiten',
+      'hero.see': 'Meine Arbeiten', 'hero.touch': 'Kontakt', 'hero.kit': 'Media Kit ↓', 'hero.for': 'Creator für',
+      'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
+      'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
+      'accounts.h': 'Accounts, die ich aufgebaut habe', 'accounts.p': 'Ich baue Accounts von null auf und skaliere sie.',
+      'work.h': 'Arbeiten', 'work.p': 'Kurze Hochkant-Videos. Antippen zum Abspielen.',
+      'services.h': 'Was ich mache', 'services.p': 'Preise auf Anfrage, je nach Anzahl Videos und Nutzungsrechten.',
+      'about.h': 'Über mich', 'contact.eyebrow': 'Lass uns zusammenarbeiten', 'contact.h': 'Du hast ein Produkt, das gesehen werden soll?', 'footer.top': 'Nach oben ↑',
+      offline: 'Account offline', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
+      lifetime: 'Views insgesamt', campaign: 'Kampagne', campaigns: 'Kampagnen', accountGrown: 'Account aufgebaut', accountsGrown: 'Accounts aufgebaut', followers: 'Follower',
+      views: 'Views', followersGained: 'neue Follower', since: 'seit', inMonths: (n) => ` in ${n} Monat${n > 1 ? 'en' : ''}`,
+      sinceLine: (m) => `Seit ${m}, alle meine Accounts zusammen.`, chartSub: (a, b) => `Alle Accounts, ${a} – ${b}`, chartAria: (a, b) => `Views pro Monat, ${a} bis ${b}`,
+      month: 'Monat', change: 'Veränderung', vs: 'ggü.', growOn: 'Ich baue Accounts auf', onRequest: 'auf Anfrage', languages: 'Sprachen',
+      mailSubject: 'Zusammenarbeit mit ', title: 'UGC Creator',
+    },
+  }
+  const t = (k, ...a) => {
+    const v = UI[LANG][k] ?? UI.en[k]
+    return typeof v === 'function' ? v(...a) : v
+  }
+  const LOCALE = LANG === 'de' ? 'de' : 'en'
   const $ = (sel) => document.querySelector(sel)
   const el = (tag, cls, text) => {
     const e = document.createElement(tag)
@@ -12,9 +68,20 @@
   const preview = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === 'file:'
 
   document.querySelectorAll('[data-text]').forEach((n) => (n.textContent = S[n.dataset.text] ?? ''))
+  document.querySelectorAll('[data-i18n]').forEach((n) => (n.textContent = t(n.dataset.i18n)))
+  // EN | DE switch in the nav
+  document.querySelectorAll('[data-lang]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === LANG))
+    b.addEventListener('click', () => {
+      try { localStorage.setItem('lang', b.dataset.lang) } catch {}
+      const u = new URL(location.href)
+      u.searchParams.delete('lang')
+      location.replace(u.pathname + u.search + u.hash)
+    })
+  })
   $('#year').textContent = new Date().getFullYear()
-  const offlineBadge = () => el('span', 'offline', 'Account offline')
-  document.title = `${S.handle} · UGC creator`
+  const offlineBadge = () => el('span', 'offline', t('offline'))
+  document.title = `${S.handle} · ${t('title')}`
 
   // ---------- results data ----------
   // on your own computer, empty results are filled with clearly marked example numbers so you can see the layout
@@ -64,7 +131,7 @@
   document.querySelectorAll('[data-needs]').forEach((n) => (n.hidden = !has[n.dataset.needs]))
 
   // contact
-  const mailto = `mailto:${S.email}?subject=${encodeURIComponent('Collaboration with ' + S.handle)}`
+  const mailto = `mailto:${S.email}?subject=${encodeURIComponent(t('mailSubject') + S.handle)}`
   $('#mail-big').href = mailto
   $('#mail-big').textContent = S.email
   if (S.mediaKit) Object.assign($('#kit'), { href: S.mediaKit, hidden: false })
@@ -169,7 +236,7 @@
     if (instant) {
       // our own links: Instagram's buttons inside the embed can be blocked by some browsers
       const links = el('div', 'ig-links')
-      const reel = el('a', '', 'Watch on Instagram ↗')
+      const reel = el('a', '', t('watchIg'))
       Object.assign(reel, { href: w.url.split('?')[0], target: '_blank', rel: 'noopener' })
       links.append(reel)
       const handle = (w.type || '').match(/@([\w.]+)/)
@@ -190,6 +257,16 @@
     $('#services-list').append(d)
   })
   for (const p of S.about) $('#about-text').append(el('p', '', p))
+  if ((S.languages || []).length) {
+    const row = el('div', 'langs')
+    row.append(el('span', 'pl-label', t('languages')))
+    for (const l of S.languages) {
+      const pill = el('span', 'pill' + (l.strong ? ' pl-main' : ''), l.name)
+      if (l.level) pill.append(el('small', '', l.level))
+      row.append(pill)
+    }
+    $('#about-text').append(row)
+  }
   if (S.photo) {
     const img = el('img')
     Object.assign(img, { src: S.photo, alt: S.name, loading: 'lazy' })
@@ -204,16 +281,16 @@
 
   // ---------- results, campaigns, accounts, chart ----------
   function renderResults() {
-    const nf = new Intl.NumberFormat('en')
+    const nf = new Intl.NumberFormat(LOCALE)
     const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n)
     const ym = (m) => m.split('-').map(Number)
     const monthName = (m, year) => {
       const [y, mo] = ym(m)
-      return new Date(y, mo - 1, 1).toLocaleString('en', year ? { month: 'short', year: 'numeric' } : { month: 'short' })
+      return new Date(y, mo - 1, 1).toLocaleString(LOCALE, year ? { month: 'short', year: 'numeric' } : { month: 'short' })
     }
     const longMonth = (m) => {
       const [y, mo] = ym(m)
-      return new Date(y, mo - 1, 1).toLocaleString('en', { month: 'long', year: 'numeric' })
+      return new Date(y, mo - 1, 1).toLocaleString(LOCALE, { month: 'long', year: 'numeric' })
     }
     const monthsSince = (m) => {
       const [y, mo] = ym(m)
@@ -227,60 +304,60 @@
         $(id).querySelector('.section-head').after(note)
       }
 
-    if (R.since) $('#since-line').textContent = `Since ${longMonth(R.since)}, all my accounts together.`
+    if (R.since) $('#since-line').textContent = t('sinceLine', longMonth(R.since))
 
     const tiles = [
-      totalViews && { value: compact(totalViews), label: 'lifetime views', title: nf.format(totalViews) + ' views' },
-      R.campaigns.length && { value: String(R.campaigns.length), label: R.campaigns.length === 1 ? 'campaign' : 'campaigns' },
-      R.accounts.length && { value: String(R.accounts.length), label: R.accounts.length === 1 ? 'account grown' : 'accounts grown' },
-      R.followers && { value: compact(R.followers), label: 'followers', title: nf.format(R.followers) + ' followers' },
+      totalViews && { value: compact(totalViews), label: t('lifetime'), title: nf.format(totalViews) + ' views' },
+      R.campaigns.length && { value: String(R.campaigns.length), label: R.campaigns.length === 1 ? t('campaign') : t('campaigns') },
+      R.accounts.length && { value: String(R.accounts.length), label: R.accounts.length === 1 ? t('accountGrown') : t('accountsGrown') },
+      R.followers && { value: compact(R.followers), label: t('followers'), title: nf.format(R.followers) + ' followers' },
     ]
       .filter(Boolean)
       .concat(S.results || [])
-    for (const t of tiles) {
+    for (const tile of tiles) {
       const d = el('div', 'stat')
-      if (t.title) d.title = t.title
-      d.append(el('strong', '', t.value), el('span', '', t.label))
+      if (tile.title) d.title = tile.title
+      d.append(el('strong', '', tile.value), el('span', '', tile.label))
       $('#stats').append(d)
     }
 
     // best reel: cover from the Instagram insights, the numbers, and the screenshot as proof
     if (S.topReel && !example) {
-      const t = S.topReel
+      const tr = S.topReel
       const d = el('article', 'top-reel')
-      if (t.cover) {
+      if (tr.cover) {
         const c = el('figure', 'tr-cover')
         const img = el('img')
-        Object.assign(img, { src: t.cover, alt: t.title || 'Best reel', loading: 'lazy' })
-        c.append(img, el('span', 'tr-views', (t.metrics || [])[0]?.value + ' views'))
+        Object.assign(img, { src: tr.cover, alt: tr.title || t('bestReel'), loading: 'lazy' })
+        c.append(img, el('span', 'tr-views', (tr.metrics || [])[0]?.value + ' ' + t('views')))
         d.append(c)
       }
       const body = el('div', 'tr-body')
-      body.append(el('p', 'eyebrow', 'Best reel'))
+      body.append(el('p', 'eyebrow', t('bestReel')))
       const top = el('div', 'c-top')
-      top.append(el('h3', '', t.title || 'Best reel'))
-      if (t.platform) top.append(el('span', 'pill', t.platform))
+      top.append(el('h3', '', tr.title || t('bestReel')))
+      if (tr.platform) top.append(el('span', 'pill', tr.platform))
       body.append(top)
-      const sub = el('p', 'c-sub', t.sub || '')
+      const sub = el('p', 'c-sub', tr.sub || '')
       body.append(sub)
-      if (t.offline) body.append(offlineBadge())
+      if (tr.offline) body.append(offlineBadge())
       const grid = el('div', 'tr-grid')
-      for (const m of t.metrics || []) {
+      for (const m of tr.metrics || []) {
         const v = el('div', 'tr-metric')
         if (m.title) v.title = m.title
         v.append(el('strong', '', m.value), el('span', '', m.label))
         grid.append(v)
       }
       body.append(grid)
-      if (t.proof) {
-        const btn = el('button', 'btn btn-ghost btn-small tr-proof', 'See the Instagram insights')
+      if (tr.proof) {
+        const btn = el('button', 'btn btn-ghost btn-small tr-proof', t('proof'))
         btn.type = 'button'
         btn.addEventListener('click', () => {
           const dlg = el('dialog', 'lightbox')
           const img = el('img')
-          Object.assign(img, { src: t.proof, alt: 'Instagram insights screenshot of this reel' })
+          Object.assign(img, { src: tr.proof, alt: t('proofAlt') })
           const close = el('button', 'lb-close', '×')
-          close.setAttribute('aria-label', 'Close')
+          close.setAttribute('aria-label', t('close'))
           close.addEventListener('click', () => dlg.close())
           dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
           dlg.addEventListener('close', () => dlg.remove())
@@ -300,7 +377,7 @@
       const top = el('div', 'c-top')
       top.append(el('h3', '', c.name))
       if (c.status) {
-        const live = /run|live|active|ongoing/i.test(c.status)
+        const live = /run|live|active|ongoing|läuft|aktiv/i.test(c.status)
         const st = el('span', 'status' + (live ? ' live' : ''))
         st.append(el('i'), document.createTextNode(c.status))
         top.append(st)
@@ -315,8 +392,8 @@
         foot.append(v)
       } else if (c.views != null) {
         const v = el('div', 'c-views')
-        v.title = nf.format(c.views) + ' views'
-        v.append(el('strong', '', compact(c.views)), el('span', '', 'views'))
+        v.title = nf.format(c.views) + ' ' + t('views')
+        v.append(el('strong', '', compact(c.views)), el('span', '', t('views')))
         foot.append(v)
       }
       if (c.result) foot.append(el('p', 'c-result', c.result))
@@ -327,9 +404,9 @@
     // platforms I grow accounts on
     if (S.platforms && R.accounts.length) {
       const p = $('#platforms')
-      p.append(el('span', 'pl-label', 'I grow accounts on'))
+      p.append(el('span', 'pl-label', t('growOn')))
       for (const n of S.platforms.main || []) p.append(el('span', 'pill pl-main', n))
-      for (const n of S.platforms.onRequest || []) p.append(el('span', 'pill pl-req', n + ' on request'))
+      for (const n of S.platforms.onRequest || []) p.append(el('span', 'pill pl-req', n + ' ' + t('onRequest')))
       if (S.platforms.note) p.append(el('span', 'pl-note', S.platforms.note))
     }
 
@@ -340,18 +417,18 @@
       top.append(el('h3', '', a.handle))
       if (a.platform) top.append(el('span', 'pill', a.platform))
       d.append(top)
-      d.append(el('p', 'c-sub', [a.niche, a.since && `since ${monthName(a.since, true)}`].filter(Boolean).join(' · ')))
+      d.append(el('p', 'c-sub', [a.niche, a.since && `${t('since')} ${monthName(a.since, true)}`].filter(Boolean).join(' · ')))
       if (a.followers != null) {
         const start = a.startFollowers || 0
         const g = el('div', 'growth')
-        g.append(el('strong', '', `+${compact(a.followers - start)}`), el('span', '', 'followers gained'))
+        g.append(el('strong', '', `+${compact(a.followers - start)}`), el('span', '', t('followersGained')))
         d.append(g)
         const months = a.months ?? (a.since ? monthsSince(a.since) : null)
-        d.append(el('p', 'c-sub', `${nf.format(start)} → ${nf.format(a.followers)}` + (months ? ` in ${months} month${months > 1 ? 's' : ''}` : '')))
+        d.append(el('p', 'c-sub', `${nf.format(start)} → ${nf.format(a.followers)}` + (months ? t('inMonths', months) : '')))
       }
       if (a.views != null) {
         const v = el('p', 'acc-views')
-        v.append(el('strong', '', compact(a.views)), document.createTextNode(' views'))
+        v.append(el('strong', '', compact(a.views)), document.createTextNode(' ' + t('views')))
         d.append(v)
       }
       if (a.note) d.append(el('p', 'c-note', a.note))
@@ -364,12 +441,12 @@
     if (data.length < 2) return
     const first = data[0].month
     const last = data[data.length - 1].month
-    $('#chart-sub').textContent = `All accounts, ${monthName(first, true)} – ${monthName(last, true)}` + (example ? ' · example data' : '')
+    $('#chart-sub').textContent = t('chartSub', monthName(first, true), monthName(last, true)) + (example ? ' · example data' : '')
 
     const table = $('#chart-table')
     const thead = el('thead')
     const hr = el('tr')
-    for (const h of ['Month', 'Views', 'Change']) hr.append(el('th', '', h))
+    for (const h of [t('month'), t('views'), t('change')]) hr.append(el('th', '', h))
     thead.append(hr)
     const tbody = el('tbody')
     data.forEach((d, i) => {
@@ -382,14 +459,14 @@
       const open = table.hidden
       table.hidden = !open
       $('#chart').hidden = open
-      e.currentTarget.textContent = open ? 'Show as chart' : 'Show as table'
+      e.currentTarget.textContent = open ? t('chart.toChart') : t('chart.toTable')
       e.currentTarget.setAttribute('aria-expanded', String(open))
     })
 
     function change(i) {
       if (i === 0 || !data[i - 1].views) return ''
       const pct = Math.round(((data[i].views - data[i - 1].views) / data[i - 1].views) * 100)
-      return `${pct > 0 ? '+' : ''}${nf.format(pct)}% vs ${monthName(data[i - 1].month)}`
+      return `${pct > 0 ? '+' : ''}${nf.format(pct)}% ${t('vs')} ${monthName(data[i - 1].month)}`
     }
 
     const NS = 'http://www.w3.org/2000/svg'
@@ -421,7 +498,7 @@
       const slot = iw / data.length
       const bw = Math.min(24, slot * 0.62)
       const axisFmt = (v) => (top >= 10000 ? compact(v) : nf.format(v))
-      const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': `Views per month, ${monthName(first, true)} to ${monthName(last, true)}` })
+      const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': t('chartAria', monthName(first, true), monthName(last, true)) })
 
       for (let v = 0; v <= top + 1e-9; v += step) {
         svg.append(svgEl('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' + (v === 0 ? ' base' : '') }))
@@ -450,10 +527,10 @@
         if (i === data.length - 1 || i === maxI)
           svg.append(svgEl('text', { x: cx, y: yt - 9, 'text-anchor': 'middle', class: 'val' }, compact(d.views)))
 
-        const hit = svgEl('rect', { x: m.l + slot * i, y: m.t - 20, width: slot, height: ih + 20, class: 'hit', tabindex: 0, 'aria-label': `${longMonth(d.month)}: ${nf.format(d.views)} views${d.note ? ', ' + d.note : ''}` })
+        const hit = svgEl('rect', { x: m.l + slot * i, y: m.t - 20, width: slot, height: ih + 20, class: 'hit', tabindex: 0, 'aria-label': `${longMonth(d.month)}: ${nf.format(d.views)} ${t('views')}${d.note ? ', ' + d.note : ''}` })
         const show = () => {
           bars.forEach((b, j) => b.classList.toggle('dim', j !== i))
-          tip.replaceChildren(el('strong', '', longMonth(d.month)), el('span', '', `${nf.format(d.views)} views`))
+          tip.replaceChildren(el('strong', '', longMonth(d.month)), el('span', '', `${nf.format(d.views)} ${t('views')}`))
           const c = change(i)
           if (c) tip.append(el('em', '', c))
           if (d.note) tip.append(el('small', '', d.note))

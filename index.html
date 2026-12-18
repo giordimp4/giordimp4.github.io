@@ -10,7 +10,7 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0b0c12" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=2026-12-18h" />
+    <link rel="stylesheet" href="styles.css?v=2026-12-18j" />
   </head>
   <body>
     <header class="nav">
@@ -19,11 +19,12 @@
         <span data-text="handle">giordi.mp4</span>
       </a>
       <nav>
-        <a href="#results" data-needs="results">Results</a>
-        <a href="#work" data-needs="work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a class="btn btn-small" href="#contact">Work with me</a>
+        <a href="#results" data-needs="results" data-i18n="nav.results">Results</a>
+        <a href="#work" data-needs="work" data-i18n="nav.work">Work</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></span>
+        <a class="btn btn-small" href="#contact" data-i18n="nav.cta">Work with me</a>
       </nav>
     </header>
 
@@ -34,12 +35,12 @@
           <h1 data-text="headline"></h1>
           <p class="lead" data-text="intro"></p>
           <div class="actions">
-            <a class="btn" href="#work" data-needs="work">See my work</a>
-            <a class="btn btn-ghost" id="mail-hero" href="#contact">Get in touch</a>
-            <a class="btn btn-ghost" id="kit" href="#" target="_blank" rel="noopener" hidden>Media kit ↓</a>
+            <a class="btn" href="#work" data-needs="work" data-i18n="hero.see">See my work</a>
+            <a class="btn btn-ghost" id="mail-hero" href="#contact" data-i18n="hero.touch">Get in touch</a>
+            <a class="btn btn-ghost" id="kit" href="#" target="_blank" rel="noopener" hidden data-i18n="hero.kit">Media kit ↓</a>
           </div>
           <div class="brands" data-needs="brands">
-            <span>Creating for</span>
+            <span data-i18n="hero.for">Creating for</span>
             <ul id="brand-list"></ul>
           </div>
         </div>
@@ -61,17 +62,17 @@
 
       <section id="results" class="section" data-needs="results">
         <div class="section-head">
-          <h2>Results</h2>
+          <h2 data-i18n="results.h">Results</h2>
           <p id="since-line"></p>
         </div>
         <div class="stats" id="stats"></div>
         <figure class="chart-card" data-needs="chart">
           <div class="chart-head">
             <figcaption>
-              <strong>Views per month</strong>
+              <strong data-i18n="chart.title">Views per month</strong>
               <span id="chart-sub"></span>
             </figcaption>
-            <button class="table-toggle" id="table-toggle" type="button" aria-expanded="false">Show as table</button>
+            <button class="table-toggle" id="table-toggle" type="button" aria-expanded="false" data-i18n="chart.toTable">Show as table</button>
           </div>
           <div class="chart" id="chart"></div>
           <div class="chart-tip" id="chart-tip" role="status" hidden></div>
@@ -81,16 +82,16 @@
 
       <section id="campaigns" class="section" data-needs="campaigns">
         <div class="section-head">
-          <h2>Campaigns</h2>
-          <p>Paid campaigns and creator programs I have worked on.</p>
+          <h2 data-i18n="campaigns.h">Campaigns</h2>
+          <p data-i18n="campaigns.p">Paid campaigns and creator programs I have worked on.</p>
         </div>
         <div class="campaigns" id="campaign-list"></div>
       </section>
 
       <section id="accounts" class="section" data-needs="accounts">
         <div class="section-head">
-          <h2>Accounts I've grown</h2>
-          <p>I can start an account from zero and scale it.</p>
+          <h2 data-i18n="accounts.h">Accounts I've grown</h2>
+          <p data-i18n="accounts.p">I can start an account from zero and scale it.</p>
         </div>
         <div class="platforms" id="platforms"></div>
         <div class="accounts" id="account-list"></div>
@@ -98,8 +99,8 @@
 
       <section id="work" class="section" data-needs="work">
         <div class="section-head">
-          <h2>Work</h2>
-          <p>Short vertical videos. Tap one to play it.</p>
+          <h2 data-i18n="work.h">Work</h2>
+          <p data-i18n="work.p">Short vertical videos. Tap one to play it.</p>
         </div>
         <div class="grid" id="work-grid"></div>
       </section>
@@ -107,8 +108,8 @@
 
       <section id="services" class="section" data-needs="services">
         <div class="section-head">
-          <h2>What I make</h2>
-          <p>Rates on request, depending on the number of videos and usage rights.</p>
+          <h2 data-i18n="services.h">What I make</h2>
+          <p data-i18n="services.p">Rates on request, depending on the number of videos and usage rights.</p>
         </div>
         <div class="services" id="services-list"></div>
       </section>
@@ -116,7 +117,7 @@
       <section id="about" class="section about">
         <div class="avatar" id="avatar"></div>
         <div>
-          <h2>About</h2>
+          <h2 data-i18n="about.h">About</h2>
           <div id="about-text"></div>
         </div>
       </section>
@@ -126,8 +127,8 @@
       </section>
 
       <section id="contact" class="section contact">
-        <p class="eyebrow">Let's work together</p>
-        <h2>Have a product people should see?</h2>
+        <p class="eyebrow" data-i18n="contact.eyebrow">Let's work together</p>
+        <h2 data-i18n="contact.h">Have a product people should see?</h2>
         <a class="mail" id="mail-big" href="#"></a>
         <ul class="socials" id="socials"></ul>
       </section>
@@ -135,10 +136,10 @@
 
     <footer class="footer">
       <span>© <span id="year"></span> <span data-text="handle"></span></span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top" data-i18n="footer.top">Back to top ↑</a>
     </footer>
 
-    <script src="content.js?v=2026-12-18h"></script>
-    <script src="app.js?v=2026-12-18h"></script>
+    <script src="content.js?v=2026-12-18j"></script>
+    <script src="app.js?v=2026-12-18j"></script>
   </body>
 </html>

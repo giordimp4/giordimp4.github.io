@@ -15,7 +15,7 @@ window.SITE = {
 
   headline: 'Made to be watched.',
   intro:
-    "I'm Giordi. I make short vertical videos for apps, AI tools and products, the way real people talk about them. 9-to-5 by day, creating on the side, and I test everything I talk about.",
+    "I'm Giordi. I make short vertical videos for apps, AI tools and products, the way real people talk about them. 9‑to‑5 by day, creating on the side, and I test everything I talk about.",
 
   // a PDF in this folder, e.g. 'media-kit.pdf'. Leave '' to hide the button.
   mediaKit: '',
@@ -24,7 +24,7 @@ window.SITE = {
   heroVideo: 'videos/hero.mp4',
   heroPoster: 'images/hero.jpg',
   // what plays in the phone, in order, 4 seconds each (the label under the phone follows it)
-  heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant'],
+  heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant', 'CapCut tutorial · CapCut'],
   // your photo for the About section, e.g. 'images/giordi.jpg'. '' shows your initial.
   photo: 'images/giordi.webp',
 
@@ -119,10 +119,70 @@ window.SITE = {
 
   about: [
     'I have been creating content for 9 months, next to a full-time job. My first account, @alphazone.ai, grew from 0 to 8.6K followers and over 2 million views, and landed a paid brand deal with Roboquant.',
-    'Today I create UGC for CapCut, Manus and OpenArt, and I also earn through affiliate links and referrals.',
+    'Today I create UGC for CapCut, Manus and OpenArt, in German and English, and I also earn through affiliate links and referrals.',
     'That is my angle: I only talk about things I really use, and I show real results. Brands get videos that feel like a recommendation from a friend, not an ad.',
+  ],
+
+  // shown in About. strong: true highlights the language
+  languages: [
+    { name: 'German', level: 'fluent', strong: true },
+    { name: 'English', level: 'fluent', strong: true },
+    { name: 'French', level: 'basic' },
+    { name: 'Italian', level: 'basic' },
   ],
 
   // { quote: '…', name: 'Name, Company' }
   testimonials: [],
+
+  // ---------- German version (EN | DE switch at the top) ----------
+  // Only texts go here. Lists are matched item by item with the English ones above,
+  // so numbers, links and videos stay in one place. {} means "same as English".
+  de: {
+    role: 'UGC Creator · KI-Tools · Side Hustles',
+    headline: 'Gemacht, um gesehen zu werden.',
+    intro:
+      'Ich bin Giordi. Ich mache kurze Hochkant-Videos für Apps, KI-Tools und Produkte, so wie echte Menschen darüber reden. Tagsüber 9‑to‑5, nebenbei Creator, und ich teste alles, worüber ich spreche.',
+    heroClips: ['GTA 6 · CapCut', 'FXD Sniper · Roboquant', 'RP Profits · Roboquant', 'CapCut-Tutorial · CapCut'],
+    work: [
+      { title: 'Die FXD-Sniper-Strategie im Test', type: 'Brand Deal · Split-Screen-Reaktion' },
+      { title: 'RP-Profits-Strategie erklärt', type: 'Brand Deal · Split-Screen-Reaktion' },
+      { title: 'GTA 6 wird uns 2027 zu Millionären machen', type: 'UGC-Kampagne · @creator.giordi' },
+      { title: 'CapCut Schritt für Schritt', type: 'UGC-Kampagne · @creator.giordi' },
+    ],
+    monthlyViews: [{}, {}, {}, {}, {}, {},
+      { note: 'Haupt-Account in diesem Monat offline' },
+      { note: '713K @alphazone.ai + 200K @creator.giordi' },
+      { note: 'bisher: 60K @alphazone.ai (bis 4. Dez.) + 53K @creator.giordi' },
+    ],
+    topReel: {
+      title: 'Das Equity-Curve-Video',
+      sub: '@alphazone.ai · Nische Trading-Bots',
+      metrics: [{ label: 'Views' }, { label: 'erreichte Accounts' }, { label: 'Ø Wiedergabezeit' }, { label: 'neue Follower' }, { label: 'Saves' }],
+    },
+    campaigns: [
+      { type: 'Brand Deal, bezahlt pro View', status: 'Abgeschlossen', stat: { label: 'gesponserte Videos' }, result: 'Beide Videos findest du unten bei Arbeiten' },
+      { type: 'Bezahlte UGC-Kampagne', period: 'Seit Nov. 2026', status: 'Läuft', stat: { label: 'Views' }, result: '200K Views im ersten Monat' },
+      { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Testphase', stat: { label: 'Wochen Testphase' }, result: 'Ziel: 100 Follower und 2 Videos über 10K Views' },
+      { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Startet', stat: { label: 'Videos pro Woche' }, result: 'Erste Posts diese Woche' },
+    ],
+    platforms: { note: 'Die Beispiele unten sind auf Instagram.' },
+    accounts: [{ niche: 'Trading-Bots & KI-Tools' }, { niche: 'CapCut UGC' }],
+    services: [
+      { title: 'UGC-Video-Ads', text: 'Talking Head, Voiceover oder Demo zum Anfassen. Hook in den ersten 2 Sekunden, gemacht für TikTok, Reels und Shorts.' },
+      { title: 'KI-Tool- & App-Demos', text: 'Ich zeige, was das Tool wirklich kann, Schritt für Schritt, so wie ein neugieriger Nutzer es entdeckt.' },
+      { title: 'Hook-Varianten', text: 'Mehrere Einstiege für dasselbe Video, damit du testen kannst, was das Scrollen stoppt.' },
+      { title: 'Rohmaterial & Nutzungsrechte', text: 'Rohclips für deine Editoren, dazu Nutzung für bezahlte Ads (Spark Ads / Whitelisting) auf Anfrage.' },
+    ],
+    about: [
+      'Ich mache seit 9 Monaten Content, neben einem Vollzeitjob. Mein erster Account, @alphazone.ai, ist von 0 auf 8.6K Follower und über 2 Millionen Views gewachsen und hat mir einen bezahlten Brand Deal mit Roboquant gebracht.',
+      'Heute mache ich UGC für CapCut, Manus und OpenArt, auf Deutsch und Englisch, und verdiene zusätzlich mit Affiliate-Links und Empfehlungen.',
+      'Das ist mein Ansatz: Ich rede nur über Dinge, die ich wirklich nutze, und zeige echte Ergebnisse. Brands bekommen Videos, die sich wie eine Empfehlung von einem Freund anfühlen, nicht wie Werbung.',
+    ],
+    languages: [
+      { name: 'Deutsch', level: 'fließend' },
+      { name: 'Englisch', level: 'fließend' },
+      { name: 'Französisch', level: 'Grundkenntnisse' },
+      { name: 'Italienisch', level: 'Grundkenntnisse' },
+    ],
+  },
 }
