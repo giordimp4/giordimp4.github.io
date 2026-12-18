@@ -20,7 +20,7 @@
   const S = LANG === 'de' ? merge(window.SITE, window.SITE.de) : window.SITE
   const UI = {
     en: {
-      'nav.results': 'Results', 'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.cta': 'Work with me',
+      'nav.results': 'Results', 'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.cta': 'Work with me', 'nav.ctaShort': 'Work with me',
       'hero.see': 'See my work', 'hero.touch': 'Get in touch', 'hero.kit': 'Media kit ↓', 'hero.for': 'Creating for',
       'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
       'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
@@ -36,7 +36,7 @@
       mailSubject: 'Collaboration with ', title: 'UGC creator',
     },
     de: {
-      'nav.results': 'Ergebnisse', 'nav.work': 'Arbeiten', 'nav.services': 'Angebot', 'nav.about': 'Über mich', 'nav.cta': 'Zusammenarbeiten',
+      'nav.results': 'Ergebnisse', 'nav.work': 'Arbeiten', 'nav.services': 'Angebot', 'nav.about': 'Über mich', 'nav.cta': 'Zusammenarbeiten', 'nav.ctaShort': 'Anfragen',
       'hero.see': 'Meine Arbeiten', 'hero.touch': 'Kontakt', 'hero.kit': 'Media Kit ↓', 'hero.for': 'Creator für',
       'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
       'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
