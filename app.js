@@ -344,17 +344,11 @@
   }
 
   // YouTube's own "copy link" button (bottom left) can't be switched off and is blocked in some
-  // browsers, so an invisible button of ours sits exactly on top of it and does the copying
-  function linkCatcher(w, box) {
-    const b = el('button', 'yt-link-catch')
-    b.type = 'button'
-    b.title = t('copyLink')
-    b.setAttribute('aria-label', t('copyLink'))
-    b.addEventListener('click', async (e) => {
-      e.stopPropagation()
-      const ok = await copyText(w.url)
-      flash(box, ok ? t('copied') : w.url)
-    })
+  // browsers, so a dark circle of ours covers it and swallows the click
+  function linkCatcher() {
+    const b = el('span', 'yt-link-catch')
+    b.setAttribute('aria-hidden', 'true')
+    b.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault() })
     return b
   }
 
@@ -399,7 +393,7 @@
       setTimeout(() => { if (!document.fullscreenElement) dlg.classList.add('max') }, 300)
     })
     tools.append(copyButton(w, box), full)
-    box.append(f, tools, linkCatcher(w, box))
+    box.append(f, tools, linkCatcher())
     const close = el('button', 'lb-close', '×')
     close.type = 'button'
     close.setAttribute('aria-label', t('close'))
@@ -446,7 +440,7 @@
         openBigYt(w, at, (endAt) => { resumeAt = endAt || 0 })
       })
       tools.append(big, copyButton(w, media))
-      media.append(tools, linkCatcher(w, media))
+      media.append(tools, linkCatcher())
 
       const meta = el('div', 'meta')
       meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
