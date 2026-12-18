@@ -141,7 +141,7 @@ window.SITE = {
   languages: [
     { name: 'German', level: 'fluent', strong: true },
     { name: 'English', level: 'fluent', strong: true },
-    { name: 'French', level: 'basic' },
+    { name: 'French', level: 'fluent', strong: true },
     { name: 'Italian', level: 'basic' },
   ],
 
@@ -198,7 +198,7 @@ window.SITE = {
     languages: [
       { name: 'Deutsch', level: 'fließend' },
       { name: 'Englisch', level: 'fließend' },
-      { name: 'Französisch', level: 'Grundkenntnisse' },
+      { name: 'Französisch', level: 'fließend' },
       { name: 'Italienisch', level: 'Grundkenntnisse' },
     ],
   },

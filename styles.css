@@ -266,3 +266,16 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 .lf-card .meta h3 { font-size: 20px; }
 @media (max-width: 760px) { .lf-card { grid-template-columns: 1fr; } }
 .services > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* my own accounts in the hero */
+.brands.mine { margin-top: 14px; }
+.brands.mine a { text-decoration: none; color: var(--text); }
+.brands.mine li:hover { border-color: var(--sun); }
+.brands.mine li:hover a { color: var(--sun); }
+.brands > span { min-width: 92px; }
+
+/* short-form heading spacing, buttons inside link rows */
+#work .lf-head { margin-top: 4px; }
+.ig-links button { font: 600 12px/1 inherit; font-family: inherit; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+.ig-links button:hover { border-color: var(--sun); color: var(--sun); }
+.vbox.wide iframe { display: block; width: min(92vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 16px; background: #000; }

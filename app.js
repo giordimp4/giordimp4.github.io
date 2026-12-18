@@ -25,7 +25,7 @@
       'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
       'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
       'accounts.h': "Accounts I've grown", 'accounts.p': 'I can start an account from zero and scale it.',
-      'work.h': 'Work', 'work.p': 'Short-form and long-form. Tap a video to play it.', 'longform.h': 'Long-form', watchYt: 'Watch on YouTube ↗',
+      'work.h': 'Work', 'work.p': 'Short-form and long-form. Tap a video to play it.', 'longform.h': 'Long-form', watchYt: 'Watch on YouTube ↗', 'shortform.h': 'Short-form', 'shortform.p': 'Vertical videos for TikTok, Reels and Shorts.', 'hero.mine': 'My accounts', copyLink: 'Copy link', copied: 'Copied ✓',
       'services.h': 'What I make', 'services.p': 'Rates on request, depending on the number of videos and usage rights.',
       'about.h': 'About', 'contact.eyebrow': "Let's work together", 'contact.h': 'Have a product people should see?', 'footer.top': 'Back to top ↑',
       offline: 'Account offline', expand: 'Make it big', watchIg: 'Watch on Instagram ↗', bestReel: 'Best reel', proof: 'See the Instagram insights', proofAlt: 'Instagram insights screenshot of this reel', close: 'Close',
@@ -41,7 +41,7 @@
       'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
       'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
       'accounts.h': 'Accounts, die ich aufgebaut habe', 'accounts.p': 'Ich baue Accounts von null auf und skaliere sie.',
-      'work.h': 'Arbeiten', 'work.p': 'Kurz und lang. Antippen zum Abspielen.', 'longform.h': 'Lange Videos', watchYt: 'Auf YouTube ansehen ↗',
+      'work.h': 'Arbeiten', 'work.p': 'Kurz und lang. Antippen zum Abspielen.', 'longform.h': 'Lange Videos', watchYt: 'Auf YouTube ansehen ↗', 'shortform.h': 'Kurze Videos', 'shortform.p': 'Hochkant-Videos für TikTok, Reels und Shorts.', 'hero.mine': 'Meine Accounts', copyLink: 'Link kopieren', copied: 'Kopiert ✓',
       'services.h': 'Was ich mache', 'services.p': 'Preise auf Anfrage, je nach Anzahl Videos und Nutzungsrechten.',
       'about.h': 'Über mich', 'contact.eyebrow': 'Lass uns zusammenarbeiten', 'contact.h': 'Du hast ein Produkt, das gesehen werden soll?', 'footer.top': 'Nach oben ↑',
       offline: 'Account offline', expand: 'Groß ansehen', watchIg: 'Auf Instagram ansehen ↗', bestReel: 'Bestes Reel', proof: 'Instagram-Insights ansehen', proofAlt: 'Screenshot der Instagram-Insights zu diesem Reel', close: 'Schließen',
@@ -139,6 +139,12 @@
   $('#mail-big').textContent = S.email
   if (S.mediaKit) Object.assign($('#kit'), { href: S.mediaKit, hidden: false })
   for (const s of S.socials) {
+    const mine = el('li')
+    const ma = el('a', '', `${s.label} ↗`)
+    ma.title = `@${S.handle} · ${s.label}`
+    Object.assign(ma, { href: s.url, target: '_blank', rel: 'noopener' })
+    mine.append(ma)
+    $('#my-accounts').append(mine)
     const li = el('li')
     const a = el('a', '', s.label)
     a.href = s.url
@@ -306,7 +312,7 @@
       const src = embedUrl(w.url)
       btn.addEventListener('click', () => {
         const f = el('iframe')
-        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true, title: w.title })
+        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share', allowFullscreen: true, title: w.title })
         btn.replaceWith(f)
       })
       media.append(btn)
@@ -316,6 +322,45 @@
       const yt = el('a', '', t('watchYt'))
       Object.assign(yt, { href: w.url, target: '_blank', rel: 'noopener' })
       links.append(yt)
+      // our own buttons: YouTube's copy and fullscreen buttons inside the player are blocked by some browsers
+      const big = el('button', '', '⤢ ' + t('expand'))
+      big.type = 'button'
+      big.addEventListener('click', () => {
+        card.querySelector('iframe')?.remove()
+        if (!media.querySelector('.poster')) media.append(btn)
+        const dlg = el('dialog', 'vbox wide')
+        const f = el('iframe')
+        Object.assign(f, { src, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share', allowFullscreen: true, title: w.title })
+        const close = el('button', 'lb-close', '×')
+        close.type = 'button'
+        close.setAttribute('aria-label', t('close'))
+        close.addEventListener('click', () => dlg.close())
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+        dlg.addEventListener('close', () => dlg.remove())
+        dlg.append(close, f, el('p', 'vbox-cap', [w.title, w.brand].filter(Boolean).join(' · ')))
+        document.body.append(dlg)
+        dlg.showModal()
+      })
+      links.append(big)
+      const copy = el('button', '', t('copyLink'))
+      copy.type = 'button'
+      copy.addEventListener('click', async () => {
+        let ok = false
+        try { await navigator.clipboard.writeText(w.url); ok = true } catch {}
+        if (!ok) {
+          // older browsers and in-app views: copy through a hidden text field
+          const ta = el('textarea')
+          ta.value = w.url
+          Object.assign(ta.style, { position: 'fixed', opacity: '0' })
+          document.body.append(ta)
+          ta.select()
+          try { ok = document.execCommand('copy') } catch {}
+          ta.remove()
+        }
+        copy.textContent = ok ? t('copied') : w.url
+        setTimeout(() => (copy.textContent = t('copyLink')), 2200)
+      })
+      links.append(copy)
       if (w.channel) {
         const ch = el('a', '', w.channel.label + ' ↗')
         Object.assign(ch, { href: w.channel.url, target: '_blank', rel: 'noopener' })
