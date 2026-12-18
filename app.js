@@ -13,6 +13,7 @@
 
   document.querySelectorAll('[data-text]').forEach((n) => (n.textContent = S[n.dataset.text] ?? ''))
   $('#year').textContent = new Date().getFullYear()
+  const offlineBadge = () => el('span', 'offline', 'Account offline')
   document.title = `${S.handle} · UGC creator`
 
   // ---------- results data ----------
@@ -83,6 +84,7 @@
   if (S.heroVideo) {
     const v = el('video')
     Object.assign(v, { src: S.heroVideo, muted: true, loop: true, autoplay: true, playsInline: true })
+    if (S.heroPoster) v.poster = S.heroPoster
     $('#hero-screen').replaceChildren(v)
   }
 
@@ -101,14 +103,32 @@
         { title: 'An AI tool demo', brand: 'Example', type: 'This slot only shows on your computer', example: true },
         { title: 'A hook test', brand: 'Example', type: 'Empty slots hide on the live site', example: true },
       ]
+  const igFrames = []
+  window.addEventListener('message', (e) => {
+    if (!/instagram\.com$/.test(new URL(e.origin).hostname)) return
+    let msg = e.data
+    try { if (typeof msg === 'string') msg = JSON.parse(msg) } catch { return }
+    const h = msg && msg.type === 'MEASURE' && msg.details && msg.details.height
+    const f = igFrames.find((x) => x.contentWindow === e.source)
+    if (f && h) f.style.height = h + 'px'
+  })
   items.forEach((w, i) => {
     const card = el('article', 'card' + (w.example ? ' example' : ''))
     const media = el('div', 'media')
-    const file = el('span', 'file', `${String(i + 1).padStart(3, '0')}.mp4`)
-    media.append(file)
+    const src0 = w.url && embedUrl(w.url)
+    const instant = src0 && /instagram\.com/.test(src0)
+    if (!instant) media.append(el('span', 'file', `${String(i + 1).padStart(3, '0')}.mp4`))
     if (w.spec) media.append(el('span', 'spec', 'Spec'))
     const isFile = w.url && /\.(mp4|webm|mov)$/i.test(w.url)
-    if (isFile) {
+    if (instant) {
+      // Instagram: show the post from the start, and let it tell us its height
+      media.classList.add('embed')
+      const f = el('iframe')
+      Object.assign(f, { src: src0, loading: 'lazy', scrolling: 'no', allowFullscreen: true, title: w.title })
+      f.setAttribute('allowtransparency', 'true')
+      media.append(f)
+      igFrames.push(f)
+    } else if (isFile) {
       const v = el('video')
       Object.assign(v, { src: w.url, controls: true, preload: w.poster ? 'none' : 'metadata', playsInline: true })
       if (w.poster) v.poster = w.poster
@@ -129,6 +149,7 @@
     }
     const meta = el('div', 'meta')
     meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
+    if (w.offline) meta.append(offlineBadge())
     card.append(media, meta)
     $('#work-grid').append(card)
   })
@@ -193,23 +214,53 @@
       $('#stats').append(d)
     }
 
-    // best reel: one standout video with its numbers
+    // best reel: cover from the Instagram insights, the numbers, and the screenshot as proof
     if (S.topReel && !example) {
       const t = S.topReel
-      const d = el('article', 'campaign top-reel')
+      const d = el('article', 'top-reel')
+      if (t.cover) {
+        const c = el('figure', 'tr-cover')
+        const img = el('img')
+        Object.assign(img, { src: t.cover, alt: t.title || 'Best reel', loading: 'lazy' })
+        c.append(img, el('span', 'tr-views', (t.metrics || [])[0]?.value + ' views'))
+        d.append(c)
+      }
+      const body = el('div', 'tr-body')
+      body.append(el('p', 'eyebrow', 'Best reel'))
       const top = el('div', 'c-top')
       top.append(el('h3', '', t.title || 'Best reel'))
       if (t.platform) top.append(el('span', 'pill', t.platform))
-      d.append(top)
-      if (t.sub) d.append(el('p', 'c-sub', t.sub))
-      const row = el('div', 'tr-metrics')
+      body.append(top)
+      const sub = el('p', 'c-sub', t.sub || '')
+      body.append(sub)
+      if (t.offline) body.append(offlineBadge())
+      const grid = el('div', 'tr-grid')
       for (const m of t.metrics || []) {
-        const v = el('div', 'c-views')
+        const v = el('div', 'tr-metric')
         if (m.title) v.title = m.title
         v.append(el('strong', '', m.value), el('span', '', m.label))
-        row.append(v)
+        grid.append(v)
       }
-      d.append(row)
+      body.append(grid)
+      if (t.proof) {
+        const btn = el('button', 'btn btn-ghost btn-small tr-proof', 'See the Instagram insights')
+        btn.type = 'button'
+        btn.addEventListener('click', () => {
+          const dlg = el('dialog', 'lightbox')
+          const img = el('img')
+          Object.assign(img, { src: t.proof, alt: 'Instagram insights screenshot of this reel' })
+          const close = el('button', 'lb-close', '×')
+          close.setAttribute('aria-label', 'Close')
+          close.addEventListener('click', () => dlg.close())
+          dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
+          dlg.addEventListener('close', () => dlg.remove())
+          dlg.append(close, img)
+          document.body.append(dlg)
+          dlg.showModal()
+        })
+        body.append(btn)
+      }
+      d.append(body)
       $('#stats').after(d)
     }
 
@@ -225,8 +276,14 @@
         top.append(st)
       }
       d.append(top, el('p', 'c-sub', [c.platform, c.type, c.period].filter(Boolean).join(' · ')))
+      if (c.offline) d.append(offlineBadge())
       const foot = el('div', 'c-foot')
-      if (c.views != null) {
+      if (c.stat) {
+        const v = el('div', 'c-views')
+        if (c.stat.title) v.title = c.stat.title
+        v.append(el('strong', '', c.stat.value), el('span', '', c.stat.label))
+        foot.append(v)
+      } else if (c.views != null) {
         const v = el('div', 'c-views')
         v.title = nf.format(c.views) + ' views'
         v.append(el('strong', '', compact(c.views)), el('span', '', 'views'))
@@ -259,6 +316,7 @@
         d.append(v)
       }
       if (a.note) d.append(el('p', 'c-note', a.note))
+      if (a.offline) d.append(offlineBadge())
       $('#account-list').append(d)
     }
 

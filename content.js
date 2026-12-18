@@ -21,7 +21,8 @@ window.SITE = {
   mediaKit: '',
 
   // shown in the phone on the right of the top section: an .mp4 in /videos, or '' for the animated placeholder
-  heroVideo: '',
+  heroVideo: 'videos/hero.mp4',
+  heroPoster: 'images/hero.jpg',
   // your photo for the About section, e.g. 'images/giordi.jpg'. '' shows your initial.
   photo: 'images/giordi.webp',
 
@@ -36,10 +37,10 @@ window.SITE = {
 
   // 6 to 12 of your best pieces. spec: true = made as a sample, not paid
   work: [
-    { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', url: 'videos/roboquant-fxd-sniper.mp4', poster: 'images/roboquant-fxd-sniper.jpg' },
-    { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', url: 'videos/roboquant-rp-profits.mp4', poster: 'images/roboquant-rp-profits.jpg' },
-    { title: 'CapCut reel', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
-    { title: 'CapCut reel', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
+    { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-fxd-sniper.mp4', poster: 'images/roboquant-fxd-sniper.jpg' },
+    { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-rp-profits.mp4', poster: 'images/roboquant-rp-profits.jpg' },
+    { title: 'GTA 6 will make us millionaires in 2027', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
+    { title: 'CapCut step by step tutorial', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
   ],
 
   // ---- RESULTS: only real numbers. Empty fields hide themselves. ----
@@ -66,9 +67,12 @@ window.SITE = {
 
   // one standout video with its numbers (from Instagram insights)
   topReel: {
-    title: 'Best reel: the equity-curve video',
+    title: 'The equity-curve video',
     platform: 'Instagram',
     sub: '@alphazone.ai · trading bots niche',
+    offline: true,
+    cover: 'images/best-reel-cover.jpg',
+    proof: 'images/best-reel-insights.jpg',
     metrics: [
       { value: '123.7K', label: 'views', title: '123,725 views' },
       { value: '91.7K', label: 'accounts reached', title: '91,709 accounts reached' },
@@ -79,17 +83,22 @@ window.SITE = {
   },
 
   // every campaign you've done (the count on the site is automatic)
+  // every card shows one big number (stat) and one line (result)
   campaigns: [
-    { name: 'Roboquant', platform: 'Instagram · @alphazone.ai', type: 'Brand deal, paid per view' },
-    { name: 'CapCut', platform: 'Instagram · @creator.giordi', type: 'Paid UGC campaign', period: 'Since Nov 2026', views: 253000, status: 'Running' },
-    { name: 'Manus', platform: '@giordi.ai', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial' },
-    { name: 'OpenArt', platform: '@giordi.ugc', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Starting' },
+    { name: 'Roboquant', platform: 'Instagram · @alphazone.ai', type: 'Brand deal, paid per view', status: 'Finished', offline: true,
+      stat: { value: '2', label: 'sponsored videos' }, result: 'Both videos are in Work below' },
+    { name: 'CapCut', platform: 'Instagram · @creator.giordi', type: 'Paid UGC campaign', period: 'Since Nov 2026', status: 'Running',
+      stat: { value: '253K', label: 'views', title: '253,000 views' }, result: '200K views in the first month' },
+    { name: 'Manus', platform: '@giordi.ai', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial',
+      stat: { value: '3', label: 'week trial' }, result: 'Goal: 100 followers and 2 videos over 10K views' },
+    { name: 'OpenArt', platform: '@giordi.ugc', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Starting',
+      stat: { value: '7', label: 'videos a week' }, result: 'First posts this week' },
   ],
 
   // accounts you built up: proof that you can grow and scale accounts
   accounts: [
-    { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, note: 'Account offline since December 2026' },
-    { handle: '@creator.giordi', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', views: 253000 },
+    { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, offline: true },
+    { handle: '@creator.giordi', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', startFollowers: 0, followers: 240, views: 253000 },
   ],
 
   services: [
