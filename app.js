@@ -269,11 +269,11 @@
     const meta = el('div', 'meta')
     meta.append(el('h3', '', w.title), el('p', '', [w.brand, w.type].filter(Boolean).join(' · ')))
     if (w.offline) meta.append(offlineBadge())
-    if (instant) {
+    if (instant || w.ig) {
       // our own links: Instagram's buttons inside the embed can be blocked by some browsers
       const links = el('div', 'ig-links')
       const reel = el('a', '', t('watchIg'))
-      Object.assign(reel, { href: w.url.split('?')[0], target: '_blank', rel: 'noopener' })
+      Object.assign(reel, { href: (w.ig || w.url).split('?')[0], target: '_blank', rel: 'noopener' })
       links.append(reel)
       const handle = (w.type || '').match(/@([\w.]+)/)
       if (handle) {
@@ -450,7 +450,14 @@
     for (const a of R.accounts) {
       const d = el('article', 'account')
       const top = el('div', 'c-top')
-      top.append(el('h3', '', a.handle))
+      const h = el('h3')
+      if (a.url && !a.offline) {
+        // live account: the handle opens the profile
+        const link = el('a', 'acc-link', a.handle + ' ↗')
+        Object.assign(link, { href: a.url, target: '_blank', rel: 'noopener' })
+        h.append(link)
+      } else h.textContent = a.handle
+      top.append(h)
       if (a.platform) top.append(el('span', 'pill', a.platform))
       d.append(top)
       d.append(el('p', 'c-sub', [a.niche, a.since && `${t('since')} ${monthName(a.since, true)}`].filter(Boolean).join(' · ')))

@@ -41,8 +41,8 @@ window.SITE = {
   work: [
     { title: 'Testing the FXD Sniper strategy', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-fxd-sniper.mp4?v=2', poster: 'images/roboquant-fxd-sniper.jpg?v=2' },
     { title: 'RP Profits strategy breakdown', brand: 'Roboquant', type: 'Brand deal · split-screen reaction', offline: true, url: 'videos/roboquant-rp-profits.mp4?v=2', poster: 'images/roboquant-rp-profits.jpg?v=2' },
-    { title: 'GTA 6 will make us millionaires in 2027', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
-    { title: 'CapCut step by step tutorial', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
+    { title: 'GTA 6 will make us millionaires in 2027', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'videos/capcut-gta6.mp4?v=1', poster: 'images/capcut-gta6.jpg?v=1', ig: 'https://www.instagram.com/reel/DfpDUx3M8Dp/' },
+    { title: 'CapCut step by step tutorial', brand: 'CapCut', type: 'UGC campaign · @creator.giordi', url: 'videos/capcut-tutorial.mp4?v=1', poster: 'images/capcut-tutorial.jpg?v=1', ig: 'https://www.instagram.com/reel/DhCtUj1s9rm/' },
   ],
 
   // ---- RESULTS: only real numbers. Empty fields hide themselves. ----
@@ -107,7 +107,7 @@ window.SITE = {
 
   accounts: [
     { handle: '@alphazone.ai', platform: 'Instagram', niche: 'Trading bots & AI tools', since: '2026-04', months: 9, startFollowers: 0, followers: 8600, views: 2085000, offline: true },
-    { handle: '@creator.giordi', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', startFollowers: 0, followers: 240, views: 253000 },
+    { handle: '@creator.giordi', url: 'https://www.instagram.com/creator.giordi/', platform: 'Instagram', niche: 'CapCut UGC', since: '2026-11', startFollowers: 0, followers: 240, views: 253000 },
   ],
 
   services: [
