@@ -152,8 +152,8 @@
     mine.append(ma)
     $('#my-accounts').append(mine)
     const li = el('li')
-    const a = el('a', 'social-icon')
-    a.innerHTML = SOCIAL_ICONS[s.label.toLowerCase()] || s.label
+    const a = el('a', `social-icon ${s.label.toLowerCase()}`)
+    a.innerHTML = `<span class="ico">${SOCIAL_ICONS[s.label.toLowerCase()] || ''}</span><span class="lbl">${s.label}</span>`
     a.setAttribute('aria-label', `@${S.handle} on ${s.label}`)
     a.title = s.label
     a.href = s.url

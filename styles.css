@@ -320,3 +320,13 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 .socials a.social-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--bg-2); color: var(--text); transition: color .15s, border-color .15s, transform .15s; }
 .socials a.social-icon svg { width: 22px; height: 22px; }
 .socials a.social-icon:hover { color: var(--sun); border-color: var(--sun); transform: translateY(-2px); }
+/* contact icons: brand colours + name underneath */
+.socials { gap: 22px; }
+.socials a.social-icon { display: inline-flex; flex-direction: column; align-items: center; gap: 7px; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 12.5px; }
+.socials a.social-icon .ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; color: #fff; transition: transform .15s, box-shadow .15s; }
+.socials a.social-icon.instagram .ico { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.socials a.social-icon.tiktok .ico { background: #000; border: 1px solid rgba(255,255,255,0.12); }
+.socials a.social-icon.tiktok svg { filter: drop-shadow(-1.5px -1.5px 0 #25f4ee) drop-shadow(1.5px 1.5px 0 #fe2c55); }
+.socials a.social-icon.youtube .ico { background: #ff0000; }
+.socials a.social-icon:hover { color: var(--text); transform: none; }
+.socials a.social-icon:hover .ico { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
