@@ -139,6 +139,11 @@
   $('#mail-big').href = mailto
   $('#mail-big').textContent = S.email
   if (S.mediaKit) Object.assign($('#kit'), { href: S.mediaKit, hidden: false })
+  const SOCIAL_ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.5.1-2.8-.4-4-1.2v6.2c0 3.6-2.9 5.8-5.9 5.8-3.2 0-5.7-2.5-5.7-5.6 0-3.4 3-6 6.6-5.5v3.2c-1.7-.4-3.3.7-3.3 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.8V3h3.2z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.5-1-2.6-2.5-2.8C17.3 5 12 5 12 5s-5.3 0-7.5.4C3 5.6 2.2 6.7 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.5 1 2.6 2.5 2.8C6.7 19 12 19 12 19s5.3 0 7.5-.4c1.5-.2 2.3-1.3 2.5-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2L10 15.2z"/></svg>',
+  }
   for (const s of S.socials) {
     const mine = el('li')
     const ma = el('a', '', `${s.label} ↗`)
@@ -147,7 +152,10 @@
     mine.append(ma)
     $('#my-accounts').append(mine)
     const li = el('li')
-    const a = el('a', '', s.label)
+    const a = el('a', 'social-icon')
+    a.innerHTML = SOCIAL_ICONS[s.label.toLowerCase()] || s.label
+    a.setAttribute('aria-label', `@${S.handle} on ${s.label}`)
+    a.title = s.label
     a.href = s.url
     a.target = '_blank'
     a.rel = 'noopener'

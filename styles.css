@@ -317,3 +317,6 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 .brands li { display: inline-flex; align-items: center; gap: 8px; }
 .brands .brand-logo { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
 .brands.past { margin-top: 14px; }
+.socials a.social-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--bg-2); color: var(--text); transition: color .15s, border-color .15s, transform .15s; }
+.socials a.social-icon svg { width: 22px; height: 22px; }
+.socials a.social-icon:hover { color: var(--sun); border-color: var(--sun); transform: translateY(-2px); }
