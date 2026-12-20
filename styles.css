@@ -314,3 +314,6 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
 @media (max-width: 420px) { .btn-small { padding: 7px 12px; font-size: 13px; } .lang-switch button { padding-inline: 8px; } }
 .cta-short { display: none; }
 @media (max-width: 420px) { .cta-long { display: none; } .cta-short { display: inline; } }
+.brands li { display: inline-flex; align-items: center; gap: 8px; }
+.brands .brand-logo { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+.brands.past { margin-top: 14px; }

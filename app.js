@@ -21,7 +21,7 @@
   const UI = {
     en: {
       'nav.results': 'Results', 'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.cta': 'Work with me', 'nav.ctaShort': 'Work with me',
-      'hero.see': 'See my work', 'hero.touch': 'Get in touch', 'hero.kit': 'Media kit ↓', 'hero.for': 'Creating for',
+      'hero.see': 'See my work', 'hero.touch': 'Get in touch', 'hero.kit': 'Media kit ↓', 'hero.for': 'Creating for', 'hero.past': 'Created for',
       'results.h': 'Results', 'chart.title': 'Views per month', 'chart.toTable': 'Show as table', 'chart.toChart': 'Show as chart',
       'campaigns.h': 'Campaigns', 'campaigns.p': 'Paid campaigns and creator programs I have worked on.',
       'accounts.h': "Accounts I've grown", 'accounts.p': 'I can start an account from zero and scale it.',
@@ -37,7 +37,7 @@
     },
     de: {
       'nav.results': 'Ergebnisse', 'nav.work': 'Arbeiten', 'nav.services': 'Angebot', 'nav.about': 'Über mich', 'nav.cta': 'Zusammenarbeiten', 'nav.ctaShort': 'Anfragen',
-      'hero.see': 'Meine Arbeiten', 'hero.touch': 'Kontakt', 'hero.kit': 'Media Kit ↓', 'hero.for': 'Creator für',
+      'hero.see': 'Meine Arbeiten', 'hero.touch': 'Kontakt', 'hero.kit': 'Media Kit ↓', 'hero.for': 'Creator für', 'hero.past': 'Bisher für',
       'results.h': 'Ergebnisse', 'chart.title': 'Views pro Monat', 'chart.toTable': 'Als Tabelle', 'chart.toChart': 'Als Grafik',
       'campaigns.h': 'Kampagnen', 'campaigns.p': 'Bezahlte Kampagnen und Creator-Programme, an denen ich gearbeitet habe.',
       'accounts.h': 'Accounts, die ich aufgebaut habe', 'accounts.p': 'Ich baue Accounts von null auf und skaliere sie.',
@@ -124,6 +124,7 @@
   const has = {
     work: S.work.length > 0 || preview,
     brands: S.brands.length > 0,
+    pastBrands: (S.pastBrands || []).length > 0,
     results: !!(totalViews || R.followers || R.campaigns.length || R.accounts.length || R.monthlyViews.length || (S.results || []).length),
     chart: R.monthlyViews.length > 1,
     campaigns: R.campaigns.length > 0,
@@ -154,7 +155,22 @@
     $('#socials').append(li)
   }
 
-  for (const b of S.brands) $('#brand-list').append(el('li', '', b))
+  const brandItem = (b) => {
+    const li = el('li', '')
+    const src = (S.logos || {})[b]
+    if (src) {
+      const img = document.createElement('img')
+      img.src = src
+      img.alt = ''
+      img.width = img.height = 18
+      img.className = 'brand-logo'
+      li.append(img)
+    }
+    li.append(document.createTextNode(b))
+    return li
+  }
+  for (const b of S.brands) $('#brand-list').append(brandItem(b))
+  for (const b of S.pastBrands || []) $('#past-brand-list').append(brandItem(b))
 
   // hero phone
   if (S.heroVideo) {

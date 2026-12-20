@@ -35,7 +35,11 @@ window.SITE = {
   ],
 
   // campaigns / brands you have created for (only real ones!)
-  brands: ['Roboquant', 'CapCut', 'Manus', 'OpenArt'],
+  brands: ['CapCut', 'Manus'],
+  // brands you created for in the past
+  pastBrands: ['Roboquant'],
+  // logos shown next to the brand names
+  logos: { CapCut: 'images/logos/capcut.png', Manus: 'images/logos/manus.svg', Roboquant: 'images/logos/roboquant.svg' },
 
   // 6 to 12 of your best pieces. spec: true = made as a sample, not paid
   work: [
@@ -106,8 +110,6 @@ window.SITE = {
       stat: { value: '253K', label: 'views', title: '253,000 views' }, result: '200K views in the first month' },
     { name: 'Manus', platform: '@giordi.ki', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Trial',
       stat: { value: '3', label: 'week trial' }, result: 'Goal: 100 followers and 2 videos over 10K views' },
-    { name: 'OpenArt', platform: '@giordi.ugc', type: 'AI creator campaign', period: 'Since Dec 2026', status: 'Starting',
-      stat: { value: '7', label: 'videos a week' }, result: 'First posts this week' },
   ],
 
   // accounts you built up: proof that you can grow and scale accounts
@@ -133,7 +135,7 @@ window.SITE = {
 
   about: [
     'I have been creating content for 9 months, next to a full-time job. My first account, @alphazone.ai, grew from 0 to 8.6K followers and over 2 million views, and landed a paid brand deal with Roboquant.',
-    'Today I create UGC for CapCut, Manus and OpenArt, in German and English, and I also earn through affiliate links and referrals.',
+    'Today I create UGC for CapCut and Manus, in German and English, and I also earn through affiliate links and referrals.',
     'That is my angle: I only talk about things I really use, and I show real results. Brands get videos that feel like a recommendation from a friend, not an ad.',
   ],
 
@@ -177,7 +179,6 @@ window.SITE = {
       { type: 'Brand Deal, bezahlt pro View', status: 'Abgeschlossen', stat: { label: 'Reels erstellt', title: '200 bis 300 Reels für Roboquant' }, result: 'Dazu Stories, Posts und viele Trial Reels, um zu testen, was funktioniert' },
       { type: 'Bezahlte UGC-Kampagne', period: 'Seit Nov. 2026', status: 'Läuft', stat: { label: 'Views', title: '253.000 Views' }, result: '200K Views im ersten Monat' },
       { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Testphase', stat: { label: 'Wochen Testphase' }, result: 'Ziel: 100 Follower und 2 Videos über 10K Views' },
-      { type: 'KI-Creator-Kampagne', period: 'Seit Dez. 2026', status: 'Startet', stat: { label: 'Videos pro Woche' }, result: 'Erste Posts diese Woche' },
     ],
     platforms: { note: 'Die Beispiele unten sind auf Instagram.' },
     accounts: [{ niche: 'Trading-Bots & KI-Tools', links: [{ label: 'Dieselben Videos auf YouTube ↗' }] }, { niche: 'CapCut UGC' }],
@@ -192,7 +193,7 @@ window.SITE = {
     ],
     about: [
       'Ich mache seit 9 Monaten Content, neben einem Vollzeitjob. Mein erster Account, @alphazone.ai, ist von 0 auf 8.6K Follower und über 2 Millionen Views gewachsen und hat mir einen bezahlten Brand Deal mit Roboquant gebracht.',
-      'Heute mache ich UGC für CapCut, Manus und OpenArt, auf Deutsch und Englisch, und verdiene zusätzlich mit Affiliate-Links und Empfehlungen.',
+      'Heute mache ich UGC für CapCut und Manus, auf Deutsch und Englisch, und verdiene zusätzlich mit Affiliate-Links und Empfehlungen.',
       'Das ist mein Ansatz: Ich rede nur über Dinge, die ich wirklich nutze, und zeige echte Ergebnisse. Brands bekommen Videos, die sich wie eine Empfehlung von einem Freund anfühlen, nicht wie Werbung.',
     ],
     languages: [
